@@ -1,0 +1,475 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hyphens]{url}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em T\kern-.1667em\lower.7ex\hbox{E}\kern-.125em X}}
+\newcommand{\Rsq}{$R^2$}
+
+\begin{document}
+
+\title{Predicting Drug-Likeness of Docked and Generated Molecules: A Cross-Dataset Comparison of Graph, Vision Transformer and Diffusion-Head Models}
+
+\author{\IEEEauthorblockN{Medha Sri Garalapalli}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering} \\
+\textit{Neil Gogte Institute of Technology}\\
+Hyderabad, India \\
+medhasrigaralapalli@gmail.com}
+\and
+\IEEEauthorblockN{Shalini Boddana}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering} \\
+\textit{Neil Gogte Institute of Technology}\\
+Hyderabad, India \\
+shaliniboddana@gmail.com}
+}
+
+\maketitle
+
+\begin{abstract}
+We wanted to understand how well molecular property prediction models perform when the molecules they encounter differ from those used during training. This question is particularly relevant in drug discovery, where generative models can produce large numbers of new molecular structures. We focused on the Quantitative Estimate of Drug-likeness (QED) and compared six prediction models: a graph neural network (GNN), a vision transformer (ViT), a combination of the two, and a conditional diffusion-head version of each architecture. We selected 1,231 molecules from CrossDocked and an equal number of PMDM-generated molecules. Five experiments were conducted using different combinations of training and testing data, each repeated across three random seeds. The combined GNN+ViT model gave the highest unweighted mean \Rsq{} of 0.549 across the five experiments. When both training and testing used PMDM molecules, the GNN reached an \Rsq{} of 0.821. Adding a diffusion head did not improve overall prediction accuracy. Exchanging the training and testing datasets revealed a clear asymmetry: models trained on CrossDocked performed reasonably well on PMDM molecules (\Rsq{} of 0.450 for GNN and 0.529 for GNN+ViT), whereas training on PMDM and testing on CrossDocked gave weaker predictions. The limited variation in molecular size and properties within our PMDM sample may partly explain this difference. Our results suggest that choosing a suitable architecture is important, but the diversity of molecules available during training also matters when predicting properties across molecular sources.
+\end{abstract}
+
+\begin{IEEEkeywords}
+drug-likeness, QED, graph neural network, vision transformer, diffusion model, PMDM, CrossDocked, cross-dataset generalisation
+\end{IEEEkeywords}
+
+%==========================================================
+\section{Introduction}
+\subsection{Background and Context}
+Drug development requires a significant amount of time and resources. Not every molecule that shows promising interactions with a biological target eventually becomes a drug. Apart from binding to the target, a molecule must also possess suitable chemical and physical properties. One way to assess these characteristics is the Quantitative Estimate of Drug-likeness (QED). It considers eight molecular properties, including molecular weight, lipophilicity and hydrogen-bond donors, and expresses drug-likeness as a score between 0 and 1 \cite{bickerton}. Molecules with higher QED scores have properties that more closely resemble those of known oral drugs.
+
+Generative models have made it possible to explore new molecular structures more efficiently. For example, PMDM is a pocket-conditioned diffusion model that generates three-dimensional molecules based on a given protein pocket \cite{pmdm}. As more molecules are produced through such methods, a relevant question is whether property prediction models trained on existing molecular datasets can also perform well on generated structures.
+
+QED can already be obtained directly using RDKit \cite{rdkit}. We therefore do not aim to develop a replacement for its calculation. Our interest lies in understanding what graph-based and image-based models learn about QED and whether this knowledge remains useful when the molecular source changes.
+
+\subsection{Problem Gap}
+Molecular structures can be represented in different ways. A graph neural network learns from atoms and their connections, while a vision transformer extracts information from molecular images. Although both approaches have been explored in molecular property prediction, relatively few studies compare them for QED prediction using identical datasets and experimental conditions.
+
+We were also interested in whether a conditional diffusion head could improve the prediction of a single numerical property such as QED.
+
+Another issue concerns the data used during training. Good performance on molecules from one dataset does not necessarily mean that a model will perform equally well on another. Docked and diffusion-generated molecules may differ in their size, structure and property distributions. These differences raise the question of whether models trained on docked molecules can reliably predict properties of generated molecules, and whether the reverse is also possible.
+
+\subsection{Objective and Contribution}
+The main objective of this work is to compare six models for QED prediction. We use three basic architectures: GNN, ViT and a combination of GNN and ViT. For each architecture, we also evaluate a variant that uses a conditional diffusion head.
+
+We designed five experiments to study their performance under different data conditions. These include training and testing separately on CrossDocked and PMDM, transferring between the two datasets in both directions, and using molecules from both sources for training and testing.
+
+To keep the comparison consistent, we use balanced datasets, repeat the experiments with three random seeds and apply the same evaluation criteria to all six models. This allows us to examine the role of both model architecture and the molecular source used during training.
+
+The study focuses specifically on QED prediction using the selected CrossDocked and PMDM samples. Other molecular properties, including binding affinity and synthetic accessibility, are outside its scope.
+
+%==========================================================
+\section{Related Work}
+\subsection{Existing Work}
+Bickerton \textit{et al.} introduced QED as a continuous measure of drug-likeness by combining eight molecular descriptors into a single score \cite{bickerton}. Graph neural networks have become a common approach to molecular property prediction because molecules can naturally be represented as graphs, with atoms as nodes and bonds as edges \cite{gilmer}. The graph convolutional network proposed by Kipf and Welling laid the foundation for learning meaningful representations from graph-structured data \cite{kipf}.
+
+An alternative to graph-based representation is to use images of molecular structures. Chemception showed that convolutional neural networks could extract useful chemical information from molecular drawings and use it to predict molecular properties \cite{chemception}. Later, Dosovitskiy \textit{et al.} proposed the vision transformer (ViT), which divides an image into patches and uses attention to model the relationships between them instead of relying on convolutional layers \cite{vit}.
+
+Diffusion models have gained attention for their ability to learn complex data distributions and generate new samples. Denoising diffusion probabilistic models (DDPM) \cite{ddpm} and denoising diffusion implicit models (DDIM) \cite{ddim} provide the foundations for these methods. In molecular generation, PMDM applies a dual diffusion approach to generate three-dimensional molecules within protein pockets and support lead optimisation \cite{pmdm}. CrossDocked2020 provides a benchmark dataset for research in structure-based drug design \cite{crossdocked}.
+
+\subsection{Comparison and Gaps}
+Graph-based and image-based models differ in how they represent molecular information. Graph models have direct access to atomic connectivity and bond information, whereas image-based models learn structural features from molecular depictions. Combining the two representations may allow a model to capture complementary information. However, whether this combination improves QED prediction on relatively small, balanced datasets needs to be examined experimentally.
+
+Although diffusion models have shown potential in molecular generation, their effectiveness as a regression head for predicting a single numerical property remains unclear. Successful molecular generation does not necessarily imply improved property prediction. Another open question is whether property predictors trained on docked molecules can generalise to diffusion-generated molecules, and whether the same holds in the opposite direction.
+
+\subsection{Positioning of the Proposed Work}
+The present study evaluates molecular property predictors rather than developing a new molecule generation model. We compare six model configurations under consistent experimental conditions to examine the contribution of graph representations, image representations, their combination and conditional diffusion heads to QED prediction.
+
+We also investigate how well these models generalise when trained on one molecular source and tested on another, by evaluating cross-dataset performance in both directions between CrossDocked and PMDM-generated molecules. PMDM serves only as a source of generated molecular structures and is not treated as a baseline for QED prediction.
+
+%==========================================================
+\section{Methodology}
+\subsection{Approach and Design}
+We first collect molecules from two sources, CrossDocked and PMDM, and calculate their QED values using RDKit. Each molecule is represented in both graph and image formats to analyse how different representations influence prediction performance. Six model variants are then trained and evaluated under five experimental settings. The overall workflow is shown in Fig.~\ref{fig:workflow}.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig1_workflow.png}
+\caption{Study workflow from molecular data collection to model evaluation.}
+\label{fig:workflow}
+\end{figure}
+
+All six models take a molecular structure as input and predict a single QED value. Although they share the same objective, they differ in how molecular features are extracted and processed. Fig.~\ref{fig:arch} illustrates the architectures, and Fig.~\ref{fig:diff} explains the conditional diffusion head.
+
+\textit{GNN:} A four-layer graph convolutional network was implemented in PyTorch with a hidden size of 128 and approximately 79,000 trainable parameters. The network learns molecular features from the graph structure, and the pooled graph embedding is passed to a regression head to predict QED.
+
+\textit{ViT:} The image-based model uses a ViT-tiny backbone from the timm library \cite{timm}, initialised with ImageNet weights. Each molecule is represented by three depictions of size $112\times112$ pixels. The model contains approximately 5.5 million parameters.
+
+\textit{GNN+ViT:} This model combines the graph-based and image-based representations. The embeddings from both branches are concatenated and passed to a regression head, so the model can learn from both types of molecular features.
+
+\textit{Diffusion-head variants (GNN+Diff, ViT+Diff and GNN+ViT+Diff):} In these models, the conventional regression head is replaced with a conditional denoising diffusion head. The QED value is first rescaled to $[-1,1]$, after which noise is added following a linear schedule from 0.001 to 0.1 over 100 steps. The head learns to predict the added noise using the molecular embedding as conditioning information. At inference, 25 DDIM sampling steps are performed \cite{ddim}. Eight samples are generated and their average is used as the final QED prediction. An auxiliary regression loss with a weight of 0.5 is included alongside the diffusion loss. This adapts diffusion to the prediction of a continuous molecular property and differs from the three-dimensional generation process used in PMDM \cite{pmdm}.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig2_architecture.png}
+\caption{Architecture of the six prediction models, showing the input branches and prediction heads.}
+\label{fig:arch}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/fig3_diffusion_head.png}
+\caption{Working of the conditional diffusion head. Eight QED samples are obtained through embedding-conditioned denoising and averaged to produce the final prediction.}
+\label{fig:diff}
+\end{figure*}
+
+Table~\ref{tab:models} lists the components, parameter counts and total training time of the six models. The training time covers 15 runs per model on a T4 GPU, including the validation performed in each epoch but excluding data preparation.
+
+\begin{table}[!t]
+\caption{Model components, size and total training time}
+\label{tab:models}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccr}
+\toprule
+Model & Graph & Image & Head & Parameters & Time (min) \\
+\midrule
+GNN & Yes & No & Regression & 79,489 & 2.7 \\
+ViT & No & Yes & Regression & 5,529,217 & 10.1 \\
+GNN+ViT & Yes & Yes & Regression & 5,633,281 & 11.6 \\
+GNN+Diff & Yes & No & Diffusion & 219,778 & 4.1 \\
+ViT+Diff & No & Yes & Diffusion & 5,669,506 & 9.0 \\
+GNN+ViT+Diff & Yes & Yes & Diffusion & 5,773,570 & 13.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Data and Tools}
+The molecular data come from two sources: CrossDocked2020 and molecules generated with the publicly available PMDM code and pretrained checkpoint \cite{pmdm}. During preprocessing, duplicate SMILES strings were removed and both datasets were adjusted to contain 1,231 unique molecules.
+
+RDKit \cite{rdkit} was used to calculate QED values \cite{bickerton}, generate molecular depictions and prepare graph representations. QED labels were obtained with the \texttt{rdkit.Chem.QED.qed} function. For the image models, the \texttt{vit\_tiny\_patch16\_224.augreg\_in21k\_ft\_in1k} architecture from the timm library was used \cite{timm}.
+
+All experiments were implemented in Python with PyTorch and run on Google Colab with a T4 GPU. Further details on the datasets, features and preprocessing are given in Section~\ref{sec:data}.
+
+\subsection{Process Flow and Experimental Design}
+Five experiments were designed to evaluate model performance under different training and testing conditions. For experiments involving a single molecular source, about 68\% of the molecules were used for training, 12\% for validation and the remaining 20\% for testing.
+
+In the cross-source experiments, molecules from one source were divided into training and validation sets, while all molecules from the second source were reserved for testing. This shows how well the models generalise to molecular structures from a different source.
+
+The final experiment combined molecules from both datasets for training and validation, while retaining a separate test subset from each source. Fig.~\ref{fig:settings} and Table~\ref{tab:settings} describe the five settings and their data splits.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig4_settings.png}
+\caption{Five experimental settings used to evaluate within-source performance and cross-source generalisation.}
+\label{fig:settings}
+\end{figure}
+
+\begin{table}[!t]
+\caption{Experimental settings and split sizes}
+\label{tab:settings}
+\centering
+\small
+\begin{tabular}{clccc}
+\toprule
+Exp. & Train on $\rightarrow$ Test on & Train & Val & Test \\
+\midrule
+1 & CrossDocked $\rightarrow$ CrossDocked & 836 & 148 & 247 \\
+2 & PMDM $\rightarrow$ PMDM & 836 & 148 & 247 \\
+3 & PMDM $\rightarrow$ CrossDocked & 1046 & 185 & 1231 \\
+4 & CrossDocked $\rightarrow$ PMDM & 1046 & 185 & 1231 \\
+5 & Combined $\rightarrow$ Combined & 1673 & 296 & 493 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each model was trained for a maximum of 60 epochs. Early stopping was applied when the validation score did not improve for 10 consecutive epochs, and the best validation checkpoint was then evaluated on the test set.
+
+To account for variation caused by random initialisation and other seed-dependent factors, each experiment was repeated with three random seeds (0, 1 and 2). In total, 90 training runs were conducted across the six models and five settings.
+
+Mixed-precision training was used for the ViT backbone on the GPU. Checkpoints, predictions and metrics were saved to Google Drive, so interrupted runs could resume without restarting the whole process.
+
+\subsection{Evaluation and Reliability}
+Model performance was assessed using five metrics: mean absolute error (MAE), root mean squared error (RMSE), coefficient of determination (\Rsq{}), Pearson correlation and Spearman correlation. \Rsq{} was selected as the primary metric and is reported as the mean and standard deviation across the three seeds.
+
+For descriptive purposes, the following categories were used to interpret the \Rsq{} values (Table~\ref{tab:cat}).
+
+\begin{table}[!t]
+\caption{\Rsq{} categories used for interpretation}
+\label{tab:cat}
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+\Rsq{} range & Performance category \\
+\midrule
+0.8 and above & Strong \\
+0.5 to below 0.8 & Good \\
+0.3 to below 0.5 & Fair \\
+Below 0.3 & Weak \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The splits, metrics and seeds were defined before training, and the results of each run were recorded. Reporting the standard deviation alongside the mean describes the variation across repeated runs. However, results from three seeds alone are not sufficient to establish statistical significance.
+
+%==========================================================
+\section{Dataset Description}
+\label{sec:data}
+\subsection{Source and Type}
+\textit{CrossDocked:} We collected molecules from CrossDocked2020 using the dataset available on Zenodo (record 10630921) \cite{crossdocked}. Round-robin sampling was carried out across 2,463 protein families, with no more than 20 molecules taken from each family. This gave 7,027 records, of which 7,016 unique SMILES strings remained after removing duplicates.
+
+\textit{PMDM-generated:} For the second dataset, we used the publicly available PMDM code and checkpoint to generate molecules. The initial plan included 156 pockets, of which 100 were CrossDocked test pockets and 56 were additional pockets. Each job was set to generate 10 molecules.
+
+Five large pockets were skipped because the T4 GPU did not have enough memory to process them, and generation was stopped once enough molecules were available for our experiments. We obtained 1,309 records from 135 pockets, which were reduced to 1,231 unique molecules after duplicate removal. Each retained molecule had 16 heavy atoms.
+
+\subsection{Size and Features}
+We used 1,231 molecules from each dataset so that differences in sample size would not affect the comparison. The characteristics of the selected molecules are listed in Table~\ref{tab:data}.
+
+\begin{table}[!t]
+\caption{Dataset summary}
+\label{tab:data}
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+Characteristic & CrossDocked & PMDM \\
+\midrule
+Unique molecules available & 7,016 & 1,231 \\
+Molecules used per source & 1,231 & 1,231 \\
+Mean QED & 0.526 & 0.594 \\
+QED standard deviation & 0.207 & 0.154 \\
+Mean molecular weight (Da) & $\approx$345 & $\approx$222.5 \\
+Passing Lipinski's rule of five \cite{lipinski} & 73.7\% & 95.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our PMDM sample had a mean QED of 0.594. The original PMDM paper reported a mean QED of $0.594\pm0.12$ for 10,000 generated molecules \cite{pmdm}. The mean values are therefore consistent, but this does not independently validate the entire generation process.
+
+Fig.~\ref{fig:dist} shows that the two datasets differ in both molecular weight and QED. The PMDM molecules had an average molecular weight of 222.5 Da with a standard deviation of only 11 Da, whereas the corresponding CrossDocked values were 345 Da and 136 Da. CrossDocked also had a wider spread of QED values (mean about 0.53, standard deviation 0.21), while most PMDM molecules fell in the upper-middle QED range. All statistics were calculated from the molecules selected for our experiments.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/fig5_distributions.png}
+\caption{Distribution of (a) QED and (b) molecular weight in the two 1,231-molecule samples.}
+\label{fig:dist}
+\end{figure*}
+
+\subsection{Preprocessing}
+After removing duplicate SMILES strings, we randomly selected 1,231 CrossDocked molecules to match the size of the PMDM dataset. The two sets had no molecules in common. RDKit was used to calculate the QED value of every molecule, and these values served as regression labels.
+
+Each molecule was prepared in two formats. For the graph models, atoms were nodes and chemical bonds were edges, with atom features including element, hybridisation, degree and hydrogen count. For the image models, we used RDKit's 2D drawer to create three grayscale depictions of each molecule at $112\times112$ pixels.
+
+%==========================================================
+\section{Results and Discussion}
+\subsection{Overall Comparison}
+Table~\ref{tab:r2} gives the \Rsq{} of the six models across the five settings, as mean and standard deviation over three seeds, and Fig.~\ref{fig:r2} shows the same results visually. The individual experiments are the main basis of the analysis. The last row of the table is the unweighted mean across all five experiments and is included only as a descriptive summary.
+
+\begin{table*}[!t]
+\caption{Test \Rsq{} values (mean $\pm$ SD over three random seeds). Best value per experiment in bold.}
+\label{tab:r2}
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Experiment & GNN & ViT & GNN+ViT & GNN+Diff & ViT+Diff & GNN+ViT+Diff \\
+\midrule
+1. CD $\rightarrow$ CD & 0.492 $\pm$ 0.065 & 0.337 $\pm$ 0.102 & \textbf{0.636 $\pm$ 0.029} & 0.416 $\pm$ 0.056 & $-$0.218 $\pm$ 0.094 & 0.434 $\pm$ 0.115 \\
+2. PMDM $\rightarrow$ PMDM & \textbf{0.821 $\pm$ 0.036} & 0.415 $\pm$ 0.058 & 0.817 $\pm$ 0.025 & 0.796 $\pm$ 0.009 & 0.051 $\pm$ 0.250 & 0.793 $\pm$ 0.032 \\
+3. PMDM $\rightarrow$ CD & 0.001 $\pm$ 0.039 & \textbf{0.176 $\pm$ 0.125} & 0.014 $\pm$ 0.105 & 0.074 $\pm$ 0.055 & $-$0.153 $\pm$ 0.174 & 0.079 $\pm$ 0.050 \\
+4. CD $\rightarrow$ PMDM & 0.450 $\pm$ 0.051 & 0.180 $\pm$ 0.063 & \textbf{0.529 $\pm$ 0.012} & 0.452 $\pm$ 0.078 & $-$0.517 $\pm$ 0.273 & 0.424 $\pm$ 0.110 \\
+5. Combined & 0.712 $\pm$ 0.015 & 0.432 $\pm$ 0.127 & \textbf{0.747 $\pm$ 0.040} & 0.637 $\pm$ 0.062 & 0.230 $\pm$ 0.137 & 0.650 $\pm$ 0.040 \\
+\midrule
+Mean over 5 & 0.495 & 0.308 & \textbf{0.549} & 0.475 & $-$0.121 & 0.476 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig6_r2_chart.png}
+\caption{Comparison of test \Rsq{} across models and experimental settings. Error bars show the standard deviation over three seeds.}
+\label{fig:r2}
+\end{figure*}
+
+Among the six models, GNN+ViT achieved the highest overall mean \Rsq{} of 0.549 and was best in experiments 1, 4 and 5. In experiment 2 (training and testing on PMDM), the GNN reached 0.821 and GNN+ViT 0.817. Since this difference is smaller than one standard deviation, the two are considered comparable rather than evidence that one is definitively better.
+
+The standalone ViT performed below the GNN in four of the five experiments. Nevertheless, it learned useful molecular information from images, reaching \Rsq{} values of 0.415 on PMDM and 0.432 on the combined dataset.
+
+Table~\ref{tab:mae} gives the MAE, the average difference between predicted and actual QED. GNN+ViT had the lowest MAE in experiments 1, 4 and 5 (0.096, 0.086 and 0.067). The GNN recorded the lowest MAE of 0.046 in experiment 2, which is less than one-third of the QED standard deviation of the PMDM sample (0.154). In experiment 3, the MAE of all six models fell in a narrow range of 0.149 to 0.178, and the standard deviation of MAE never exceeded 0.023.
+
+\begin{table*}[!t]
+\caption{Test MAE (mean $\pm$ SD over three seeds). Best value per experiment in bold.}
+\label{tab:mae}
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Experiment & GNN & ViT & GNN+ViT & GNN+Diff & ViT+Diff & GNN+ViT+Diff \\
+\midrule
+1. CD $\rightarrow$ CD & 0.112 $\pm$ 0.005 & 0.137 $\pm$ 0.009 & \textbf{0.096 $\pm$ 0.003} & 0.128 $\pm$ 0.003 & 0.191 $\pm$ 0.012 & 0.123 $\pm$ 0.018 \\
+2. PMDM $\rightarrow$ PMDM & \textbf{0.046 $\pm$ 0.004} & 0.095 $\pm$ 0.002 & 0.049 $\pm$ 0.005 & 0.052 $\pm$ 0.004 & 0.116 $\pm$ 0.011 & 0.055 $\pm$ 0.006 \\
+3. PMDM $\rightarrow$ CD & 0.156 $\pm$ 0.002 & \textbf{0.149 $\pm$ 0.013} & 0.155 $\pm$ 0.008 & 0.152 $\pm$ 0.005 & 0.178 $\pm$ 0.017 & 0.150 $\pm$ 0.005 \\
+4. CD $\rightarrow$ PMDM & 0.091 $\pm$ 0.004 & 0.111 $\pm$ 0.004 & \textbf{0.086 $\pm$ 0.001} & 0.090 $\pm$ 0.006 & 0.158 $\pm$ 0.023 & 0.094 $\pm$ 0.009 \\
+5. Combined & 0.071 $\pm$ 0.003 & 0.108 $\pm$ 0.011 & \textbf{0.067 $\pm$ 0.003} & 0.080 $\pm$ 0.005 & 0.126 $\pm$ 0.014 & 0.081 $\pm$ 0.007 \\
+\midrule
+Mean over 5 & 0.095 & 0.120 & \textbf{0.091} & 0.100 & 0.154 & 0.100 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:pearson} gives the Pearson correlation between predicted and actual QED. GNN+ViT had the highest average correlation (0.776) and ViT+Diff the lowest (0.222).
+
+\begin{table*}[!t]
+\caption{Test Pearson correlation (mean $\pm$ SD over three seeds). Best value per experiment in bold.}
+\label{tab:pearson}
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Experiment & GNN & ViT & GNN+ViT & GNN+Diff & ViT+Diff & GNN+ViT+Diff \\
+\midrule
+1. CD $\rightarrow$ CD & 0.731 $\pm$ 0.022 & 0.619 $\pm$ 0.093 & \textbf{0.812 $\pm$ 0.011} & 0.659 $\pm$ 0.035 & $-$0.081 $\pm$ 0.044 & 0.696 $\pm$ 0.070 \\
+2. PMDM $\rightarrow$ PMDM & \textbf{0.909 $\pm$ 0.019} & 0.653 $\pm$ 0.041 & 0.906 $\pm$ 0.013 & 0.897 $\pm$ 0.002 & 0.369 $\pm$ 0.271 & 0.892 $\pm$ 0.017 \\
+3. PMDM $\rightarrow$ CD & 0.540 $\pm$ 0.028 & 0.482 $\pm$ 0.088 & \textbf{0.553 $\pm$ 0.005} & 0.545 $\pm$ 0.012 & 0.163 $\pm$ 0.238 & 0.552 $\pm$ 0.010 \\
+4. CD $\rightarrow$ PMDM & 0.726 $\pm$ 0.006 & 0.576 $\pm$ 0.074 & \textbf{0.741 $\pm$ 0.016} & 0.722 $\pm$ 0.031 & 0.130 $\pm$ 0.157 & 0.726 $\pm$ 0.014 \\
+5. Combined & 0.847 $\pm$ 0.007 & 0.674 $\pm$ 0.080 & \textbf{0.867 $\pm$ 0.024} & 0.801 $\pm$ 0.033 & 0.530 $\pm$ 0.112 & 0.809 $\pm$ 0.025 \\
+\midrule
+Mean over 5 & 0.751 & 0.601 & \textbf{0.776} & 0.725 & 0.222 & 0.735 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:spearman} gives the Spearman rank correlation. GNN+ViT again had the highest average (0.749), followed by the GNN (0.726), and ViT+Diff the lowest (0.198).
+
+\begin{table*}[!t]
+\caption{Test Spearman correlation (mean $\pm$ SD over three seeds). Best value per experiment in bold.}
+\label{tab:spearman}
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Experiment & GNN & ViT & GNN+ViT & GNN+Diff & ViT+Diff & GNN+ViT+Diff \\
+\midrule
+1. CD $\rightarrow$ CD & 0.718 $\pm$ 0.026 & 0.597 $\pm$ 0.098 & \textbf{0.801 $\pm$ 0.017} & 0.648 $\pm$ 0.042 & $-$0.084 $\pm$ 0.036 & 0.688 $\pm$ 0.059 \\
+2. PMDM $\rightarrow$ PMDM & \textbf{0.881 $\pm$ 0.038} & 0.577 $\pm$ 0.061 & \textbf{0.881 $\pm$ 0.023} & 0.870 $\pm$ 0.006 & 0.327 $\pm$ 0.239 & 0.863 $\pm$ 0.032 \\
+3. PMDM $\rightarrow$ CD & 0.525 $\pm$ 0.031 & 0.450 $\pm$ 0.089 & 0.534 $\pm$ 0.006 & \textbf{0.539 $\pm$ 0.013} & 0.150 $\pm$ 0.213 & 0.526 $\pm$ 0.012 \\
+4. CD $\rightarrow$ PMDM & 0.666 $\pm$ 0.011 & 0.524 $\pm$ 0.068 & \textbf{0.674 $\pm$ 0.021} & 0.657 $\pm$ 0.026 & 0.107 $\pm$ 0.133 & 0.658 $\pm$ 0.018 \\
+5. Combined & 0.839 $\pm$ 0.004 & 0.630 $\pm$ 0.072 & \textbf{0.856 $\pm$ 0.021} & 0.785 $\pm$ 0.023 & 0.487 $\pm$ 0.078 & 0.799 $\pm$ 0.040 \\
+\midrule
+Mean over 5 & 0.726 & 0.556 & \textbf{0.749} & 0.700 & 0.198 & 0.707 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+An interesting observation was made in experiment 3. Although GNN+ViT and GNN had \Rsq{} values close to zero, their Pearson correlations were 0.553 and 0.540, and their Spearman correlations were also positive (0.534 and 0.525). The models therefore retained some ability to rank CrossDocked molecules by QED even though the predicted values were poorly calibrated, as Fig.~\ref{fig:pred} illustrates. The full Spearman results are given in Table~\ref{tab:spearman}.
+
+\subsection{Graph versus Image Models}
+The GNN performed better than the standalone ViT when training and testing used the same molecular source. The gap was largest in experiment 2, where the GNN reached an \Rsq{} of 0.821 against 0.415 for the ViT.
+
+One possible explanation is that QED depends on properties closely tied to atomic and chemical features. These are directly available in graph representations, whereas image-based models must learn them indirectly from depictions. Model size may also play a role: the ViT has about 5.5 million parameters, nearly 70 times the GNN, yet it was trained on relatively small datasets.
+
+Combining graph and image representations improved \Rsq{} in four of the five experiments, with clearer gains in experiments 1, 4 and 5; the two were comparable in experiment 2. The overall mean \Rsq{} rose from 0.495 for the GNN to 0.549 for GNN+ViT. In experiment 1 the difference was 0.144, which exceeded the seed-wise standard deviation of either model. These observations suggest that image representations may add information complementary to graph features, but they do not establish a statistically significant advantage.
+
+Fig.~\ref{fig:size} compares prediction performance with model size. With only about 79,000 parameters, the GNN reached a mean \Rsq{} of 0.495, relatively close to the 0.549 of GNN+ViT, which has about 5.6 million. The standalone ViT averaged 0.308 despite its 5.5 million parameters, so a larger parameter count did not necessarily mean better prediction among the architectures examined here. The total training time for 15 runs per model ranged from 2.7 minutes for the GNN to 13.3 minutes for GNN+ViT+Diff (Table~\ref{tab:models}).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig7_size.png}
+\caption{Number of trainable parameters versus mean test \Rsq{} across the five experiments.}
+\label{fig:size}
+\end{figure}
+
+\subsection{Effect of the Diffusion Head}
+Adding a conditional diffusion head did not improve overall accuracy. GNN+Diff reached a mean \Rsq{} of 0.475 against 0.495 for the conventional GNN, and GNN+ViT+Diff reached 0.476 against 0.549 for GNN+ViT. In experiment 2, however, the diffusion variants came close to their regression counterparts (0.796 for GNN+Diff versus 0.821 for the GNN).
+
+One possible explanation is that QED is a deterministic scalar property rather than a complex distribution that calls for a generative approach. This remains a hypothesis and was not tested directly.
+
+Among the diffusion-based models, ViT+Diff was the most unstable. Its overall mean \Rsq{} was negative and varied considerably across seeds; in experiment 2 it recorded $0.051\pm0.250$. Early stopping occurred during training and validation performance was inconsistent. In an additional run (experiment 1, seed 0, 30 epochs, ViT trained from scratch), the \Rsq{} values were $-0.04$ for ViT and $-0.15$ for ViT+Diff. Although no implementation error was identified, the reason for this instability remains unclear. Tuning the learning rate and normalising features before the diffusion head may help explain it.
+
+\subsection{Cross-Dataset Transfer}
+The cross-source experiments showed a noticeable difference in how well the models generalised between the two datasets. When trained on CrossDocked and tested on PMDM molecules (experiment 4), GNN and GNN+ViT reached \Rsq{} values of 0.450 and 0.529. Some of the information learned from CrossDocked therefore transferred to unseen generated molecules.
+
+The reverse experiment gave considerably weaker results. Trained only on PMDM and tested on CrossDocked, the GNN reached an \Rsq{} of 0.001 and the ViT $0.176\pm0.125$.
+
+A possible reason is the difference in molecular characteristics. All PMDM molecules used here contain 16 heavy atoms and have an average molecular weight of about 222.5 Da, whereas CrossDocked molecules average about 345 Da and cover a much wider range of sizes. The QED distributions also differ, as shown by a Kolmogorov--Smirnov test ($p\approx7\times10^{-42}$). These observations are consistent with distribution shift contributing to the difference in transfer, but the experiments do not establish molecular size as the only factor. In practice, the results suggest that property predictors should be trained on datasets that represent the variety of structures they are expected to meet.
+
+Fig.~\ref{fig:pred} shows predictions of GNN+ViT (seed 0) across the five settings. In experiment 3, predictions for CrossDocked molecules were concentrated in a narrow range, mostly between 0.5 and 0.85, but still rose with the actual QED values. All PMDM training molecules had 16 heavy atoms, whereas 75\% of the CrossDocked test molecules had more than 16 (median 23, maximum 66), so the model had to predict for sizes outside its training range. The Pearson correlation of 0.553 and Spearman correlation of 0.534 suggest that the poor \Rsq{} reflects difficulty in producing calibrated QED values rather than a complete loss of ranking ability.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig8_pred_vs_true.png}
+\caption{Predicted versus actual QED for GNN+ViT (seed 0) across the five experimental settings. The dashed line is perfect prediction.}
+\label{fig:pred}
+\end{figure*}
+
+\subsection{Training on Combined Data}
+In experiment 5, molecules from both sources were used for training and evaluation. GNN+ViT reached an overall \Rsq{} of 0.747, with 0.687 on the CrossDocked subset and 0.828 on the PMDM subset. The GNN was also competitive at 0.712. These results show that models trained on both sources can perform well on a test set containing both. However, single-source models were not evaluated on this combined test set, so the results do not establish that combined training is superior.
+
+Table~\ref{tab:exp5} and Fig.~\ref{fig:exp5} give the results separately for the two portions of the combined test set. All models with a graph branch did better on the PMDM subset than on the CrossDocked subset, which is consistent with the greater diversity of CrossDocked. The standalone ViT models were weaker on both subsets and varied more across seeds.
+
+\begin{table}[!t]
+\caption{Overall and source-specific test \Rsq{} for experiment 5 (mean $\pm$ SD over three seeds)}
+\label{tab:exp5}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+Model & Overall & CD part & PMDM part \\
+\midrule
+GNN & 0.712 $\pm$ 0.015 & 0.649 $\pm$ 0.028 & 0.796 $\pm$ 0.044 \\
+ViT & 0.432 $\pm$ 0.127 & 0.429 $\pm$ 0.134 & 0.369 $\pm$ 0.177 \\
+GNN+ViT & 0.747 $\pm$ 0.040 & 0.687 $\pm$ 0.061 & 0.828 $\pm$ 0.028 \\
+GNN+Diff & 0.637 $\pm$ 0.062 & 0.530 $\pm$ 0.100 & 0.790 $\pm$ 0.024 \\
+ViT+Diff & 0.230 $\pm$ 0.137 & 0.259 $\pm$ 0.107 & 0.089 $\pm$ 0.216 \\
+GNN+ViT+Diff & 0.650 $\pm$ 0.040 & 0.562 $\pm$ 0.037 & 0.776 $\pm$ 0.022 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig9_exp5.png}
+\caption{Model performance on the CrossDocked and PMDM subsets of the combined test set.}
+\label{fig:exp5}
+\end{figure}
+
+\subsection{Relation to PMDM}
+PMDM is designed for molecular generation rather than QED prediction, so the generation results of the original study cannot be compared directly with the regression performance reported here. The original study reported a mean QED of $0.594\pm0.12$ across 10,000 generated molecules \cite{pmdm}. This is a different population from the filtered Mpro lead-optimisation set, whose reported mean QED was 0.57.
+
+Our PMDM-generated sample had a mean QED of 0.594, with 95.8\% of molecules satisfying Lipinski's rule of five, and the GNN reached an \Rsq{} of 0.821 when trained and tested within it. A learned QED predictor may be useful alongside generative models for studying molecular representation learning and cross-dataset generalisation. However, direct calculation with RDKit remains the appropriate reference for the exact property value.
+
+\subsection{Limitations}
+Several limitations should be kept in mind. First, all PMDM molecules in the dataset contain 16 heavy atoms. The generation jobs for 20 and 24 heavy atoms could not be completed, and five large pockets were excluded because of memory limits on the T4 GPU. This reduced the structural diversity of the generated dataset.
+
+Second, both sources were restricted to 1,231 samples to keep the comparison balanced, and each experiment used only three seeds, so small differences in performance should be interpreted carefully.
+
+Third, the conditional diffusion head is an experimental adaptation for scalar prediction and was not extensively tuned. The unstable behaviour of ViT+Diff also needs further investigation.
+
+Finally, QED can be calculated directly from structure using RDKit \cite{rdkit}. The contribution of this work therefore lies in comparing representations, architectures and cross-source generalisation, not in replacing that calculation, and we did not test whether learned predictors offer an inference-speed advantage.
+
+%==========================================================
+\section{Conclusion}
+This study investigated six architectures for predicting QED using molecules from CrossDocked and PMDM, evaluated under five settings to examine the influence of molecular representation, prediction architecture and training-data source.
+
+GNN+ViT achieved the highest overall mean \Rsq{} of 0.549. The GNN also performed competitively despite having far fewer parameters, reaching 0.821 when trained and tested on PMDM-generated molecules. Adding a conditional diffusion head did not improve overall accuracy.
+
+The cross-dataset experiments showed an important difference. Models trained on CrossDocked transferred some of their learned information to PMDM-generated molecules, but models trained only on PMDM had difficulty predicting QED for CrossDocked molecules. The differences in molecular size and property distributions between the two datasets are consistent with this asymmetric behaviour, and suggest that the diversity of training data deserves consideration alongside model architecture.
+
+Future work will generate PMDM molecules with 20 and 24 heavy atoms on a GPU with more memory, extend the experiments to the complete CrossDocked dataset, and increase the number of seeds. Further steps include tuning the diffusion head and evaluating other properties such as synthetic accessibility and binding affinity.
+
+\textit{Data and code availability:} The implementation code, experimental results, model predictions, processed datasets and split definitions are available at \url{https://github.com/medhasrigaralapalli-create/AushadhAI}.
+
+\begin{thebibliography}{00}
+\bibitem{bickerton} G. R. Bickerton, G. V. Paolini, J. Besnard, S. Muresan, and A. L. Hopkins, ``Quantifying the chemical beauty of drugs,'' \textit{Nature Chemistry}, vol. 4, pp. 90--98, 2012.
+\bibitem{pmdm} L. Huang \textit{et al.}, ``A dual diffusion model enables 3D molecule generation and lead optimization based on target pockets,'' \textit{Nature Communications}, vol. 15, art. 2657, 2024.
+\bibitem{rdkit} G. Landrum, ``RDKit: Open-source cheminformatics.'' [Online]. Available: https://www.rdkit.org
+\bibitem{gilmer} J. Gilmer, S. S. Schoenholz, P. F. Riley, O. Vinyals, and G. E. Dahl, ``Neural message passing for quantum chemistry,'' in \textit{Proc. 34th Int. Conf. Machine Learning (ICML)}, PMLR vol. 70, pp. 1263--1272, 2017.
+\bibitem{kipf} T. N. Kipf and M. Welling, ``Semi-supervised classification with graph convolutional networks,'' in \textit{Proc. Int. Conf. Learning Representations (ICLR)}, 2017.
+\bibitem{chemception} G. B. Goh, C. Siegel, A. Vishnu, N. O. Hodas, and N. Baker, ``Chemception: A deep neural network with minimal chemistry knowledge matches the performance of expert-developed QSAR/QSPR models,'' arXiv:1706.06689, 2017.
+\bibitem{vit} A. Dosovitskiy \textit{et al.}, ``An image is worth 16x16 words: Transformers for image recognition at scale,'' in \textit{Proc. ICLR}, 2021.
+\bibitem{ddpm} J. Ho, A. Jain, and P. Abbeel, ``Denoising diffusion probabilistic models,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol. 33, 2020.
+\bibitem{ddim} J. Song, C. Meng, and S. Ermon, ``Denoising diffusion implicit models,'' in \textit{Proc. ICLR}, 2021.
+\bibitem{crossdocked} P. G. Francoeur \textit{et al.}, ``Three-dimensional convolutional neural networks and a cross-docked data set for structure-based drug design,'' \textit{J. Chem. Inf. Model.}, vol. 60, no. 9, pp. 4200--4215, 2020.
+\bibitem{timm} R. Wightman, ``PyTorch Image Models (timm),'' 2019. [Online]. Available: https://github.com/huggingface/pytorch-image-models
+\bibitem{lipinski} C. A. Lipinski, F. Lombardo, B. W. Dominy, and P. J. Feeney, ``Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings,'' \textit{Adv. Drug Deliv. Rev.}, vol. 46, pp. 3--26, 2001.
+\end{thebibliography}
+\end{document}

@@ -27,3 +27,5 @@ Thumbs.db
 uploads/
 jobs/
 generated/source/
+# Phase 2 (experiments_v2): keep result tables and data
+!experiments_v2/**/*.csv

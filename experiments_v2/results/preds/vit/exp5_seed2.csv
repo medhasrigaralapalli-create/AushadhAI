@@ -1,0 +1,494 @@
+smiles,source,qed_true,qed_pred,pred_std
+C[C@@H]1c2c(O)cccc2[C@H]2CCC[C@@H]2[C@H]1O,Our PMDM data,0.7026,0.6068562,0.0
+Nc1ncnc2c1ncn2[C@@H]1O[C@H](CO[P@@](=O)(O)O[P@OH18](=O)(O)CP(=O)(O)O)[C@@H](O)[C@H]1O,CrossDocked,0.2007,0.18141814,0.0
+Cc1c(N)c(O)c2c(c1N)C[C@H](C(=N)N)C2,Our PMDM data,0.1555,0.5698411,0.0
+CSc1nc(N)c2ncn([C@@H]3O[C@H](CO[P@](=O)(O)O[P@@](=O)(O)OP(=O)(O)O)[C@@H](O)[C@H]3O)c2n1,CrossDocked,0.1124,0.36546147,0.0
+COc1ccc2ncnc(Nc3ccn(C)n3)c2c1,CrossDocked,0.7762,0.68204767,0.0
+COC(=O)C[C@H](CCc1ccc(C(=N)N)cc1)c1cccc(C(=N)N)c1,CrossDocked,0.3307,0.69975483,0.0
+Nc1cccc(C(=O)CC[C@H](O)C(=O)O)c1,Our PMDM data,0.503,0.6400893,0.0
+CC(=O)CC(=O)O,CrossDocked,0.501,0.50558394,0.0
+CC(C)(C)NC(=O)Nc1ccc2nccnc2c1,CrossDocked,0.8097,0.6690929,0.0
+NC(=O)OC[C@@H]1CN([C@H]2CC[C@H](O)C2)CN1,Our PMDM data,0.591,0.3022591,0.0
+O[C@H]1C[C@]23CC[C@@]1(O)[C@H]2Cc1ncccc13,Our PMDM data,0.675,0.66479105,0.0
+CNCc1cncc(OCc2ccc3ccc(N)nc3c2)c1,CrossDocked,0.7562,0.6596565,0.0
+Cc1cc(=O)oc2cc(OS(=O)(=O)O)ccc12,CrossDocked,0.6422,0.66238093,0.0
+O=C(O)[C@H](O)[C@@H]1Cc2cccc(CO)c2C1,Our PMDM data,0.6888,0.61077034,0.0
+CC1=C2C=CCC(O)(O)C2=C(O)C=C(O)C1,Our PMDM data,0.4692,0.6880761,0.0
+O[C@@H]1C(CCCC(O)(O)O)C[C@H]2CCC[C@H]21,Our PMDM data,0.5327,0.61930734,0.0
+O=C1NC[C@@]2(C=CC(O)C=C2O)C(=O)[C@H]1O,Our PMDM data,0.2934,0.63329375,0.0
+O=C1CNCCCC(C(O)(O)O)=C=CCN1,Our PMDM data,0.2691,0.50094354,0.0
+C[C@@]12[C@@H](C(=O)O)C=CCC[C@@H]1[C@@H](O)C[C@@H]2O,Our PMDM data,0.5775,0.6067869,0.0
+CO[P@@](=O)(C1=C(C(N)=O)N=C2C=CC(Cl)=CC21)c1cc(C)cc(/C=C/C#N)c1,CrossDocked,0.5882,0.49376157,0.0
+Cc1cn([C@H]2CC[C@@H](CO[P@](=O)(O)O[P@](=O)(O)OP(=O)(O)O)O2)c(=O)[nH]c1=O,CrossDocked,0.3152,0.37160528,0.0
+OC1=CC=C(C2=CCC=CC=C2)CC1(O)O,Our PMDM data,0.5888,0.6774278,0.0
+N[C@@H]1CCC2=CC=C3C(O)=CC=CN3[C@@H]2N1,Our PMDM data,0.5679,0.6681391,0.0
+O=c1ncccc2[nH]c3cc(O)ccc3c12,Our PMDM data,0.5966,0.6782647,0.0
+OC(O)(O)C1=CC=CC2=CC=CC=CC2=C1,Our PMDM data,0.5749,0.66092914,0.0
+CO[C@@H]1CCN2[C@@H]3N=CNC(=O)NC3C[C@@H]12,Our PMDM data,0.6317,0.7076193,0.0
+CC1=CC=C[C@H]2C(=C1)C[C@@H]1[C@H]3CC[C@@]21CC3,Our PMDM data,0.5627,0.63345546,0.0
+CC(=O)Oc1ccccc1C(=O)Nc1ncc([N+](=O)[O-])s1,CrossDocked,0.401,0.58831084,0.0
+CC1=C(CCO[P@@](=O)(O)OP(=O)(O)O)S[C@H]([C@H](O)CCCC(=O)O)N1Cc1cnc(C)nc1N,CrossDocked,0.195,0.33237395,0.0
+OC(O)(O)c1ccc2c(c1)=CCC(Cl)=CC=2,Our PMDM data,0.5973,0.590323,0.0
+C[C@@]12[C@@H]3CC=C[C@H]1C[C@]1(O)CC[C@@]2(CC3)O1,Our PMDM data,0.6358,0.58012277,0.0
+CN1C=C2N[C@@]3(C)C=CC=C[C@H]3[C@H]2C[C@H]1N,Our PMDM data,0.6397,0.63129437,0.0
+Cc1ccc(CS(=O)(=O)Nc2ccc3c(c2)CCC(=O)N3C)cc1,CrossDocked,0.9273,0.60955495,0.0
+Cc1c(O)cc(O)cc1Cc1ccccc1,Our PMDM data,0.8064,0.633721,0.0
+COc1ccccc1[C@H](Cn1c(=O)n(C(C)(C)C(N)=O)c(=O)c2c(C)c(-c3ncco3)sc21)OC1CCOCC1,CrossDocked,0.3241,0.5564993,0.0
+OC1C=CC=CC2=C1[C@H]1CC=C[C@@H]2[C@H](O)C1,Our PMDM data,0.6053,0.6075963,0.0
+c1cc(CNC2=N[C@@H]3CCC[C@@H]3N2)ccn1,Our PMDM data,0.7766,0.6518934,0.0
+CO[C@H]1O[C@H](CO)[C@H](O)[C@H](O)[C@H]1O,CrossDocked,0.3855,0.38993624,0.0
+O[C@@H]1C[C@H](C(O)(O)O)C[C@@H]1COS(O)(O)O,Our PMDM data,0.3231,0.28856555,0.0
+Oc1ccccc1CCC[C@H]1CCC[C@@H]1O,Our PMDM data,0.8188,0.69987315,0.0
+C[C@@H]1C[C@H]2C[C@@H]3CCC[C@@H](C3)[C@H]2[C@H](O)[C@H]1O,Our PMDM data,0.6619,0.58859897,0.0
+C#CCO[C@@H]1[C@@H](C)[C@H](OC(=O)NCCCCCNC(=N)NC(=O)NC)[C@@H](C)C(=O)O[C@H](CC)[C@@](C)(O)[C@@H]2OC(C)(C)O[C@H]([C@@H]2C)[C@H](C)C[C@@]1(C)O,CrossDocked,0.0572,0.3438801,0.0
+O=C(O)[C@H](Cc1ccc(O)cc1)NC(=O)[C@H](Cc1ccccc1)NC(=O)[C@@H](S)Cc1ccccc1,CrossDocked,0.2641,0.66624427,0.0
+NC(=O)c1ncn([C@@H]2O[C@H](CO)[C@@H](O)[C@H]2O)n1,CrossDocked,0.4428,0.6667865,0.0
+CN(C)CC(=O)Nc1ccc2[nH]c(=O)c3ccccc3c2c1,CrossDocked,0.7279,0.67980695,0.0
+C[C@]1(C2=NN3CC=CC=C3N2)C=CCCC1,Our PMDM data,0.6799,0.6633064,0.0
+NC(N)=NCCC[C@H]1O[C@@H](n2cnc3c(N)ncnc32)[C@H](O)[C@@H]1O,CrossDocked,0.2357,0.27607358,0.0
+C[C@H](CCCC[C@@]1(C)C=CC=CC1)C(=O)O,Our PMDM data,0.6941,0.65985215,0.0
+N=C(N)c1cc2cc(-c3cccc(OC4CCCC4)c3O)[nH]c2cc1Cl,CrossDocked,0.3927,0.48769048,0.0
+O=P(O)(O)C(O)P(=O)(O)O,CrossDocked,0.3398,0.2519888,0.0
+O[C@@H]1CC[C@H](CC=C2CCC[C@@H](O)[C@@H]2O)C1,Our PMDM data,0.6232,0.42970702,0.0
+N[C@@H](CC(=O)N[C@@H](CC1=NC=NC1)C(=O)O)C(=O)O,CrossDocked,0.4289,0.5996832,0.0
+O=C(N[C@@H](Cc1ccccc1)[P@@](=O)(O)C[C@H](Cc1cc(-c2ccccc2)no1)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)O)OCc1ccccc1,CrossDocked,0.0785,0.18295306,0.0
+O=C1CCCCc2nc3cc(O)ccc3n21,Our PMDM data,0.7333,0.7270069,0.0
+COc1ccc([C@@H]2N[C@@H](c3ccc(Cl)cc3)[C@@H](c3ccc(Cl)cc3)N2C(=O)N2CCNC(=O)C2)c(OC(C)C)c1,CrossDocked,0.3877,0.6730825,0.0
+O=C(O)[C@H](O)[C@H]1C[C@H]2CC[C@H](C(O)O)[C@H]2C1,Our PMDM data,0.5031,0.4925254,0.0
+Nc1cccc2cc3ccccc3cc12,CrossDocked,0.4284,0.64701724,0.0
+Cc1cccc(-n2nc(C(C)(C)C)cc2NC(=O)Nc2ccc(Nc3ncnc4ccc(N)cc34)cc2)c1,CrossDocked,0.2048,0.40765756,0.0
+O=P(O)(O)C[C@@H](O)C1=C(O)[C@@H](O)C(O)=CO1,Our PMDM data,0.3543,0.49526462,0.0
+CC[C@@H]1[C@H](F)C(=O)N[C@@H]1COc1nccc2cc(C(N)=O)c(OC)cc12,CrossDocked,0.8131,0.629778,0.0
+CC(C)CCCCC[C@@H]1C[C@@H]2CCO[C@@H]2C1,Our PMDM data,0.6073,0.65455675,0.0
+O=C1C=C2CC(C(=O)C3CCCC3)CC2=C1,Our PMDM data,0.7106,0.6673295,0.0
+O=C(O)C1=CCC(CC[C@@H]2C[C@H]2C(=O)O)=C1,Our PMDM data,0.7437,0.41737983,0.0
+O=P(O)(O)C(O)(Cc1cccnc1)P(=O)(O)O,CrossDocked,0.4696,0.5991135,0.0
+Cc1ccccc1-c1cc(C(=O)n2cccc2)ccc1C,CrossDocked,0.6765,0.6754306,0.0
+O=C1C=CC(O)=C[C@H]2[C@@H]3CC[C@@H](O)[C@@H]3CN12,Our PMDM data,0.6293,0.63755554,0.0
+O=C(O)CCC(=O)c1cccc(O)c1C(=O)O,CrossDocked,0.6628,0.67752427,0.0
+Oc1cc(-c2ccccc2)nc2ccccc12,CrossDocked,0.6806,0.72859937,0.0
+Cn1c(CNc2cccc(C(=O)NCc3ccccc3C(F)(F)F)c2)nnc1-c1ccncc1,CrossDocked,0.4208,0.46505624,0.0
+O=C(O)c1cc(-c2ccc(Cn3ccc4cc(-c5ccc(C(=O)O)o5)ccc4c3=S)cc2)n(-c2ccc(Cl)c(Cl)c2)n1,CrossDocked,0.1739,0.2857097,0.0
+NC1=NC2CN(C(=O)O)CCCN2[C@@H](N)N1,Our PMDM data,0.3864,0.3696421,0.0
+CC(=O)c1cccc(-c2ccccc2O)c1,Our PMDM data,0.7756,0.67912006,0.0
+C[C@H]1C=CC(=O)O[C@@H]1N[C@H]1COC[C@@H](F)C1,Our PMDM data,0.7107,0.61013895,0.0
+O[C@@H]1C[C@@]2(C(O)(O)O)O[C@](O)(O[C@H]2O)[C@H]1O,Our PMDM data,0.2239,0.36934468,0.0
+C/C(=C\CO[P@@](=O)(O)OP(=O)(O)O)CO,CrossDocked,0.3923,0.4457367,0.0
+COc1cnc(-c2cnc3ccccc3c2)nc1C1=NC2=C(C1)C(=O)N=CC2,CrossDocked,0.7074,0.7390017,0.0
+O=C(O)[C@H]1[C@H](O)[C@H]2[C@H](NC(=O)C2(O)O)[C@H]1F,Our PMDM data,0.3122,0.48954716,0.0
+C=CC(C)(C)OC[C@H]1O[C@H](O[C@@H]2C3=C([C@H](C)COC(C)=O)C[C@H](O)[C@]3(C)/C=C3/[C@@H](COC)C=C[C@H]3[C@@H](C)[C@H]2O)[C@H](O)[C@@H](OC(C)=O)[C@@H]1O,CrossDocked,0.1759,0.5130853,0.0
+COC(=O)CCCC[C@@H]1SC[C@H]2[C@@H]1NC(=O)N2C(=O)OC,CrossDocked,0.4682,0.58642054,0.0
+O[C@H]1C(c2ccnc(F)n2)=CC=CC1(O)O,Our PMDM data,0.4465,0.6502295,0.0
+CC(C)c1ccc(Nc2nc3cc(C(=O)O)ccc3n2[C@H]2C[C@@H](C)CC(C)(C)C2)cc1,CrossDocked,0.4676,0.7436281,0.0
+OC1(O)CC[C@H]2[C@H]3C[C@H]4CCC[C@@H]4[C@H]3C[C@H]21,Our PMDM data,0.6165,0.59919715,0.0
+CC(=N)N1CC[C@H](Oc2ccc([C@H](Cc3ccc4ccc(C(=N)N)cc4c3)C(=O)O)cc2)C1,CrossDocked,0.3241,0.40247065,0.0
+Oc1ccc(C2=CC=CC[C@@]23[C@@H]2C[C@@H]23)cc1,Our PMDM data,0.7531,0.70940584,0.0
+O=C(O)c1c(NS(=O)(=O)c2ccccc2)ccc2c1CCCC2,CrossDocked,0.9017,0.65986294,0.0
+CO[C@@H](C1=C(NC(C)=O)C(N=C(N)N)=C[C@H](C(=O)O)O1)[C@H](O)CO,CrossDocked,0.2113,0.3804639,0.0
+O=C(O)c1ccc(N(O)O)cc1P(=O)(O)O,CrossDocked,0.3655,0.61201036,0.0
+CC(=N)CNCCC1=CCC=C1NC(=O)O,Our PMDM data,0.4063,0.61017495,0.0
+O=C(O)C[C@H]1C=CC2=C1C[C@H]1C[C@@H]2OC1=O,Our PMDM data,0.7118,0.6566869,0.0
+NC(=O)C(Cl)Cl,CrossDocked,0.5059,0.424554,0.0
+O=C(CCC(=O)Nc1cccc(Cl)c1)NNCc1c2ccccc2cc2ccccc12,CrossDocked,0.2785,0.63488305,0.0
+C[C@H]1CCC(O)(O)C[C@H]1c1ccccc1O,Our PMDM data,0.6366,0.68872947,0.0
+O=C(O)N1ON[C@@](O)(C(O)(O)O)[C@H](O)[C@H]1O,Our PMDM data,0.208,0.4532431,0.0
+COC(=O)C1=CC[C@@H]2C[C@H](C1)C[C@@H](C)[C@H]2O,Our PMDM data,0.6919,0.37599513,0.0
+C[C@@]1([C@@H]2NC[C@@H]3C=NC=C23)CN=C(N)NC1,Our PMDM data,0.5546,0.61121,0.0
+N[C@H]1CC[C@@H](Nc2cc[nH]c(=O)c2-c2nc3ccccc3[nH]2)CC1,CrossDocked,0.5951,0.536297,0.0
+Cn1ncc2cc(-c3ccc(C4=NC5(CC5)C(=O)N4C[C@@H]4CCN(C(=O)C5CC5)C4)cc3)ccc21,CrossDocked,0.5755,0.38592154,0.0
+CC1=CC=CCC(CC2C=CC=CC=C2)=C1,Our PMDM data,0.6289,0.7095478,0.0
+C[C@]12CC[C@@H]3c4ccc(O)cc4CC[C@H]3[C@@H]1C[C@@H](O)[C@@H]2O,CrossDocked,0.6874,0.44421634,0.0
+CCCc1c(OCCCSc2ccc(CC(=O)O)cc2Cl)ccc2c(C(F)(F)F)noc12,CrossDocked,0.2551,0.16801207,0.0
+C[C@@](O)(CCS)CC(=O)O,CrossDocked,0.5312,0.35177353,0.0
+NC1=CC=NC2=c3ccc(=O)[nH]c3=CCN12,Our PMDM data,0.5472,0.63763064,0.0
+C1=CC=C2CC3=CCC=CC=C3C[C@H]2C=C1,Our PMDM data,0.5576,0.701312,0.0
+CCN(CC)S(=O)(=O)c1cc(C(=O)Nc2ccccc2C(=O)O)ccc1Br,CrossDocked,0.666,0.6554791,0.0
+O=C1CC[C@@H](P(=O)(O)O)[C@H]1O[P@TB11](O)(O)(O)O,Our PMDM data,0.3325,0.37142164,0.0
+Cc1ccc(-n2nc(C(C)(C)C)cc2NC(=O)NC2=C3N=C(C(=O)NC(C)C)C=C3CC=C2)cc1,CrossDocked,0.5891,0.64073914,0.0
+Oc1ccc(C2CCC(O)(O)CC2)cc1O,Our PMDM data,0.4295,0.66525555,0.0
+N[C@@H](CCC(=O)N[C@@H](CS[C@@H]1c2ccccc2-c2ccccc2[C@H]1O)C(=O)NCC(=O)O)C(=O)O,CrossDocked,0.2624,0.371616,0.0
+CCC[C@H](N[C@@H](C)C(=O)N1[C@H](C(=O)O)C[C@@H]2CCCC[C@@H]21)C(=O)O,CrossDocked,0.6476,0.4082783,0.0
+c1ccc2c(c1)C[C@H]1[C@@H]3CCC[C@]1(CC3)C2,Our PMDM data,0.6099,0.60122573,0.0
+OC(O)(O)[C@@H]1C=CNC(N2C=CC=CC2)=N1,Our PMDM data,0.4213,0.6878323,0.0
+N[C@H]1C=CC2C[C@@H](NC(=O)O)CC2=NC1=O,Our PMDM data,0.5395,0.5661597,0.0
+C[C@@]1(CCc2ccccc2)CC=CC[C@@H]1O,Our PMDM data,0.7683,0.7256144,0.0
+CO[C@@H](C(=O)N[C@H]1CC[C@@H](O)CNC1=O)[C@H](O)[C@@H](O)[C@H](O)/C=C/C(C)(C)C,CrossDocked,0.289,0.4741729,0.0
+FC(F)O[C@@H](Cl)C(F)(F)F,CrossDocked,0.4729,0.45780924,0.0
+Nc1ncnc2c1ncn2[C@@H]1O[C@H](CO[P@](=O)(O)O[P@@](=O)(O)CP(=O)(O)O)[C@@H](O)[C@H]1O,CrossDocked,0.2007,0.1703284,0.0
+COc1ccc(CC(C(=O)O)C(=O)O)cc1OC,CrossDocked,0.7364,0.65620744,0.0
+O=C(O)C(O)(C(F)(F)F)C(F)(F)F,CrossDocked,0.6353,0.51898223,0.0
+O=C1C=CC2=NC3=C[C@@H](O)C=CC=C3C[C@H]12,Our PMDM data,0.6595,0.66035736,0.0
+O=C(O)c1nc2ccc(I)cc2c2c1C1C=CC=C(Br)C1=N2,CrossDocked,0.6266,0.7018655,0.0
+Oc1cccc([C@@H]2CC[C@H]3[C@@H]2CC[C@@H]3O)c1,Our PMDM data,0.7604,0.61760247,0.0
+O=C(C(=O)N(C(=O)O)C(=O)O)[C@H]1CCCN1,Our PMDM data,0.5455,0.6656503,0.0
+C[C@]1([C@]2(C)CCCCO2)CCC(=O)C(=O)C1,Our PMDM data,0.6417,0.64633054,0.0
+CCC1=C(C)C2=Cc3c(CC)c(C)c4[n]3[Fe@SP2]35<-[N]6=C(C=CC6=C4)C(c4ccccc4)=c4c(CCC(=O)O)c(C)c([n]43)=CC1=[N]->52,CrossDocked,0.3656,0.60845584,0.0
+CC(C)N(c1cc(-c2ccccc2)sc1C(=O)O)C(=O)[C@H]1CC[C@H](C)CC1,CrossDocked,0.7201,0.654647,0.0
+CC(C)=CCn1nc2c(C(F)(F)F)cccc2c1-c1ccc(O)cc1O,CrossDocked,0.6375,0.6873929,0.0
+CC(=N)C(=O)C[C@@H]1NC(=O)C2=C1CNC2=N,Our PMDM data,0.4752,0.6094555,0.0
+C[C@@](N)(O)[C@@H]1C[C@H](N)CC(=CCC(=O)O)N1,Our PMDM data,0.3994,0.42465088,0.0
+CC(C)(C)c1ccc(C(=O)C[C@@H]2CC[C@@H](O)[C@@H]3[C@H](O)[C@H](O)CN23)cc1,CrossDocked,0.722,0.43665496,0.0
+O=C1[C@@H](O)C2=CNC(O)(O)C[C@H]2OS1(O)O,Our PMDM data,0.2852,0.5340719,0.0
+O=C1Nc2ccccc2/C1=C\c1cccc(C(=O)O)c1,CrossDocked,0.8204,0.61176693,0.0
+C[C@]12C[C@@H]3C[C@H]([C@@]4(O)[C@H](O)CC[C@H]41)[C@@]2(C)C3,Our PMDM data,0.6574,0.5026372,0.0
+C[C@@H]1[C@@H]2CC[C@]13C(=O)c1ccccc1[C@@H]3C2,Our PMDM data,0.6438,0.6373543,0.0
+CC(C)Cn1c2c(c(=O)n(C)c1=O)=NCN=2,CrossDocked,0.6053,0.66705805,0.0
+OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)[C@H](O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@H]1O,CrossDocked,0.2433,0.47920313,0.0
+Nc1ncnc2c1ncn2[C@@H]1O[C@H](/C=C/CNC(=O)c2cc([N+](=O)[O-])cc(O)c2O)[C@@H](O)[C@H]1O,CrossDocked,0.1132,0.24328616,0.0
+O=C(C1=CCC=NC=C1O)c1ccccc1,Our PMDM data,0.7676,0.71355283,0.0
+C[C@]1(O)C2=CC=CCC=C2[C@@H]2C[C@H](O)C[C@@H]21,Our PMDM data,0.6522,0.6734235,0.0
+CCC[C@H](NC(C)=O)C(=O)O,CrossDocked,0.6226,0.43388027,0.0
+O=C(O)CC=C[C@H]1CC[C@H](CC2CCC2)C1,Our PMDM data,0.7212,0.5430796,0.0
+Nc1ncnc2c1ncn2[C@@H]1O[C@H](CO[P@](=O)(O)O[P@@](=O)(O)OC[C@H]2NC[C@H](O)[C@@H]2O)[C@@H](O)[C@H]1O,CrossDocked,0.1463,0.18235439,0.0
+O=C(O)N=c1cc(O)cncc1S(O)(O)O,Our PMDM data,0.4972,0.6377972,0.0
+O=C(Nc1ccc(-c2nn[nH]n2)cc1OC1CCOCC1)c1cccc(CC2CCCCC2)n1,CrossDocked,0.5408,0.5304996,0.0
+O=C(Oc1cccc(O)c1)c1ccccc1,Our PMDM data,0.617,0.69950503,0.0
+O=C(O)c1cc(O)c(C(=O)O)c(C(=O)O)c1,Our PMDM data,0.5888,0.6204925,0.0
+Oc1cc[nH]c1[C@H]1CCC2=C1CC=CC=N2,Our PMDM data,0.7415,0.6956078,0.0
+C1=CCC=CC(OCC2=CCC=CC=C2)=C1,Our PMDM data,0.6902,0.70563847,0.0
+Nc1nc(=O)c2ncn(COC(CO)CO)c2[nH]1,CrossDocked,0.4855,0.5274046,0.0
+O=C1N=C[C@H]2N=c3ccccc3=CC=C2N1,Our PMDM data,0.652,0.6997938,0.0
+C[C@@]12CCC[C@]1(O)[C@H](O)Cc1ccccc12,Our PMDM data,0.6965,0.6665043,0.0
+C[C@@H]1CN([C@@H]2CCN(C(N)=O)CN2)CC=N1,Our PMDM data,0.6267,0.56026614,0.0
+OC1(O)CN2NC3=CCC=CC=C3[C@H]2CN1,Our PMDM data,0.4027,0.6506892,0.0
+Nc1nccc(-c2ccc3noc(-c4ccc(Cl)cc4)c3c2)n1,CrossDocked,0.5985,0.7197729,0.0
+Cc1cccc(-c2cccc(C(=O)O)c2)c1,Our PMDM data,0.8283,0.7357704,0.0
+OC1(O)CCC[C@@]23[C@@H]([C@H]2[P@TB7](O)(O)(O)O)[C@@H]3N1,Our PMDM data,0.2111,0.42521322,0.0
+CC1=CC=C(C2=C3C=CC=C3C=C2)CC=C1,Our PMDM data,0.6034,0.7246879,0.0
+O[C@H]1C=C[C@H](Cl)CC(=C2C=CC=COC2)C1,Our PMDM data,0.5195,0.6797989,0.0
+C[C@H]1C=C[C@@H](CC[C@@]2(C)C=CCCC2)CC1,Our PMDM data,0.577,0.6783805,0.0
+NC(=O)NCN1CN=C2NCCCCC[C@H]21,Our PMDM data,0.6092,0.54719347,0.0
+C[C@]1(c2nc3cccc(C(N)=O)c3[nH]2)CCCN1,CrossDocked,0.7433,0.6638598,0.0
+C[C@H]1C=C2[C@@H](C=C[C@H]3[C@H](N)CC[C@@H]23)C[C@H]1O,Our PMDM data,0.6108,0.5195389,0.0
+O=C(O)CC(O)O,CrossDocked,0.3851,0.40970016,0.0
+CC1=NC2=N[C@]3([C@H](C)O)SC(/C=C/O[P@@](=O)(O)OP(=O)(O)O)=C(C)N3CC2C=N1,CrossDocked,0.3322,0.44572908,0.0
+CS(N)(N)C[C@@H](Cc1ccccc1)C(=O)O,CrossDocked,0.7213,0.6342558,0.0
+CC(=O)C[C@H]1CC[C@H](Cc2ccccc2)C1,Our PMDM data,0.7509,0.65173674,0.0
+NC(=O)NC1=CC(N)=CCC(CCNO)=C1,Our PMDM data,0.435,0.5980395,0.0
+O=C(O)c1ccccc1OCc1cccc2ccccc12,CrossDocked,0.7806,0.6968458,0.0
+CC1=C[C@H](O/C=C2/C(=O)O[C@@H]3c4ccccc4C[C@H]23)OC1=O,CrossDocked,0.4756,0.6410766,0.0
+O[C@H]1CCC=C(CCC2=C[C@H](O)C(Cl)=N2)C1,Our PMDM data,0.7442,0.64148617,0.0
+CC(=O)Nc1cc(-c2cccc3ccccc23)c2nc(/C=C/P(=O)(O)O)ccc2c1,CrossDocked,0.3976,0.67820954,0.0
+O=C(O)[C@@H]1CC=CC2=Nc3ccccc3N[C@H]21,CrossDocked,0.7743,0.66992086,0.0
+CC(C)c1cc(Oc2c(Cl)cc(CC(=O)O)cc2Cl)ccc1O,CrossDocked,0.7695,0.57288414,0.0
+O[C@H](CCCc1ccccc1)[P@TB3](O)(O)(O)O,Our PMDM data,0.4887,0.6513739,0.0
+Nc1ccccc1-c1nc2ccccc2[nH]1,Our PMDM data,0.6053,0.7423411,0.0
+C[C@@H]1CCC[C@H]1CNCCCC1C=CC=N1,Our PMDM data,0.6839,0.6149429,0.0
+Oc1ccc2c(c1)Cc1c(O)cccc1C2,Our PMDM data,0.601,0.7136373,0.0
+CCC1C(C(=O)NCc2cccc(Cl)c2)=NC(C)=C1C(C)=O,CrossDocked,0.9052,0.7028,0.0
+COc1cc(C(=O)O)ccc1O,CrossDocked,0.6934,0.59086925,0.0
+COCc1ccc(C[C@@H](C)C(=O)O)cc1O,Our PMDM data,0.7999,0.44845527,0.0
+C[C@@]1(C(=O)O)CCC2=CC=C(O)CC=C2C1,Our PMDM data,0.7139,0.68655837,0.0
+NC1=CCC2=c3ccc(N)cc3=C(c3ccccc3)N(/C=C/CCCCc3cnnn3CCNc3c4c(nc5ccccc35)CCCC4)C2=C1,CrossDocked,0.1164,0.19805157,0.0
+O=C(N[C@@H]1c2ccccc2-c2c(-c3nc4ccncc4[nH]3)cccc21)c1ccncc1,CrossDocked,0.4639,0.41021395,0.0
+C=C1/C(=C\C=C2/CCC[C@]3(C)[C@@H]([C@H](C)/C=C/[C@H](C)C(C)C)CC[C@@H]23)C[C@@H](O)C[C@@H]1O,CrossDocked,0.4987,0.46671385,0.0
+Nc1cnccc1C(=O)O,CrossDocked,0.5871,0.5795932,0.0
+Nc1nc(=O)c2ncn(C[C@@H](CO)OCP(=O)(O)O)c2[nH]1,CrossDocked,0.3847,0.6064428,0.0
+C[C@@](O)(CCO)CC(=O)O,CrossDocked,0.5063,0.49570474,0.0
+O=C(O)c1cc(Cl)c(O)cc1O,CrossDocked,0.6234,0.68640155,0.0
+NC(=O)CCCCCC=Cc1ccccc1,Our PMDM data,0.7004,0.46778485,0.0
+Nc1nc(-c2c(Cl)cc(Cl)cc2OCCCC(F)(F)F)c2cn(C(=O)NC3CCC3)cc2n1,CrossDocked,0.4146,0.5964943,0.0
+N[C@]1(C2=NC3=C(C2)[C@H](F)CC3)CC=C[C@@H]1O,Our PMDM data,0.6556,0.6413101,0.0
+CC[C@H]1OC(=O)[C@H](C)[C@@H](OC(=O)c2ccccc2CN(C)C)[C@@H](C)C[C@@H](C)C(=O)/C=C/[C@H]1C,CrossDocked,0.5985,0.63502693,0.0
+NC1=NC(=O)C2=NC(C(=O)OC[C@H]3O[C@@H](n4cnc5c(N)ncnc54)[C@H](O)[C@@H]3O)C=NC2=N1,CrossDocked,0.3325,0.45589924,0.0
+NC1=NC(=O)C(N)C(=O)N1,CrossDocked,0.319,0.46272233,0.0
+CC1CCCC[C@@]12Cc1ccccc1C2=O,Our PMDM data,0.6443,0.6390887,0.0
+CCCc1nc(C(C)(C)O)c(C(=O)O)n1Cc1ccc(-c2ccccc2-c2nn[nH]n2)cc1,CrossDocked,0.3765,0.57438004,0.0
+C[C@@]1(O)CC=CC=C1C1=CC=C(O)C=CC1,Our PMDM data,0.7071,0.7248495,0.0
+O=C(O)CC[C@@H]1Cc2ccc(O)c(O)c2C1,Our PMDM data,0.6798,0.6623799,0.0
+O=P(O)(O)[C@H](O)c1ccc2c(c1)C=C[C@@H]2O,Our PMDM data,0.5778,0.59184456,0.0
+Nc1c(C(=O)O)ccc2c1CC[C@@H](N)[C@@H]2O,Our PMDM data,0.5099,0.6671026,0.0
+CN(C)c1c(Oc2cc(Cl)cc(C#N)c2)cc(CC(=O)N2CCc3ccccc3C2)[nH]c1=O,CrossDocked,0.621,0.662774,0.0
+O=C1C=C[C@H](C(=O)[C@@H](O)[C@@H](O)C(=O)O)CO1,Our PMDM data,0.4816,0.65250367,0.0
+O=c1cccccc1[C@@H]1C[C@H]2CCC[C@@H]1C2,Our PMDM data,0.7004,0.63516194,0.0
+CC1CC[C@H]2C[C@H]3CC[C@@]2(C3)[C@H](C)CC1=O,Our PMDM data,0.6063,0.62357575,0.0
+Oc1ccc(COc2cccc(O)c2)cc1,Our PMDM data,0.8288,0.6174136,0.0
+O=C(O)C1NO[C@H]2CN[C@H](C(=O)O)[C@@H]12,CrossDocked,0.4105,0.37883967,0.0
+O=P(O)(O)[C@H]1[C@H](O)C[C@@]2(CC=CCC2)[C@H]1O,Our PMDM data,0.3972,0.5694055,0.0
+COCCOc1ccc2nc(-c3cn(-c4ccc(O)cc4)nn3)ccc2c1,CrossDocked,0.5305,0.5444451,0.0
+C1C[C@@]23C[C@@H]1C[C@@H]2O[C@]12CO[C@H](C[C@H]1C3)C2,Our PMDM data,0.6243,0.5060108,0.0
+O=[N+]([O-])c1ccc(O)c(O)c1,CrossDocked,0.3597,0.500809,0.0
+O=C(O)CC[C@H](C(=O)O)[C@@H](O)C(=O)O,CrossDocked,0.4376,0.5390633,0.0
+CC1=CC2C=CN=C(N[C@@H]3CCNC[C@H]3OCC3CCS(=O)(=O)CC3)C2=NC1=O,CrossDocked,0.69,0.62112576,0.0
+O=C1N=C2NC[C@@H]3[C@@H](O)CC[C@@H]3N2C[C@@H]1O,Our PMDM data,0.4568,0.40756574,0.0
+CC(=O)[C@](O)(C(=O)O)c1cccc(O)c1C,Our PMDM data,0.652,0.55794924,0.0
+c1ccc(CCCCCC2CCCC2)cc1,Our PMDM data,0.5883,0.689561,0.0
+O=C(O)c1cc2c(O)cccc2c(O)c1O,Our PMDM data,0.5476,0.58891773,0.0
+O=C(NC1CC1)c1ccc(N2CCN(S(=O)(=O)c3ccc(OC(F)(F)F)cc3)[C@@H](C(=O)NCc3ccc(OC(F)(F)F)cc3)C2)nn1,CrossDocked,0.3068,0.25196072,0.0
+Cc1ccc(O)cc1-n1c(=O)c2c(c3c(N)ncnc31)CCCC2,CrossDocked,0.7165,0.6926998,0.0
+O=C(NO)[C@H]1CCCN1S(=O)(=O)CCc1ccccc1,CrossDocked,0.613,0.63099104,0.0
+c1ccc(CCCCc2ccccc2)cc1,Our PMDM data,0.647,0.7153253,0.0
+C[C@H]1C=C2C=C[C@H](C)[C@H](CC[C@@H](O)C[C@@H](O)CC(=O)O)[C@H]2[C@@H](O)C1,CrossDocked,0.5699,0.35141566,0.0
+O=C(O)[C@@H]1OC(=O)[C@]2(O)C=C[C@@]1(O)[C@@H](O)C2,Our PMDM data,0.2968,0.52878046,0.0
+C/C=C/C/C=C/C/C=C/CCC,CrossDocked,0.5146,0.58537847,0.0
+CCOc1cc2oc(=O)n(CCC(=O)O)c2cc1Cl,CrossDocked,0.9098,0.59220034,0.0
+O=C[C@H](O)COP(=O)(O)O,CrossDocked,0.3558,0.2582623,0.0
+O=C(Nc1ccc2nc(CC3=c4ccccc4=NC3)[nH]c2c1)[C@@H]1CCCN1,CrossDocked,0.6563,0.41493496,0.0
+O[C@H]1CC[C@H](O)CC1,CrossDocked,0.477,0.42487234,0.0
+CC(C)=CCC/C(C)=C/CC[C@@H](C)CCC/C=C(\C)CCC[C@@H](C)CC[C@@H]1OC1(C)C,CrossDocked,0.1269,0.254499,0.0
+Nc1cccc(Nc2ccc(N)c(N)c2)c1,Our PMDM data,0.5766,0.5599383,0.0
+C[C@@]1(C2C=CCCCC=C2)CCC=CC1=O,Our PMDM data,0.6088,0.68890727,0.0
+C[C@@H](OP(=O)(O)O)C(=O)O,CrossDocked,0.4961,0.32913858,0.0
+NCCOP(=O)(O)O,CrossDocked,0.4406,0.4202056,0.0
+NC1N=C2NC(=O)N(c3ccccc3)[C@H]2N1,Our PMDM data,0.6082,0.6591125,0.0
+NNC(=O)[C@H]1CN=C(CC2=NC=CCN2)N1,Our PMDM data,0.2581,0.5640398,0.0
+N[C@@H]1C=N[C@@]2(O)N[C@H](C(O)(O)O)CC[C@@H]2C1,Our PMDM data,0.275,0.48620602,0.0
+CCC(O)(CC)CS[C@H](C)C1CC[C@H]2/C(=C/C=C3C[C@@H](O)C(OCCO)[C@H](O)C3)CCC[C@]12C,CrossDocked,0.3528,0.39564195,0.0
+CO[C@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@@H]1O,CrossDocked,0.3855,0.38291824,0.0
+Cc1ncc(COP(=O)(O)O)c(/C=N/[C@@H](CCC[C@H](N)C(=O)O)C(=O)O)c1O,CrossDocked,0.2098,0.59382635,0.0
+O=P(O)(O)C[C@H](O)Cn1cncn1,CrossDocked,0.5358,0.4221573,0.0
+O=C(O)c1cccc(N2C(=O)C(O)=C(C(=O)c3cccc(C(F)(F)F)c3)[C@@H]2c2cc(Cl)c3c(c2)OCO3)c1,CrossDocked,0.403,0.44295064,0.0
+CNC(=O)c1cnc(N)c2cc(-c3ccc(N4CCOCC4)cc3)sc12,CrossDocked,0.743,0.5934747,0.0
+N[C@]12C=CCC=C[C@@H]1[C@@H](CC(=O)O)C(=O)C2,Our PMDM data,0.6782,0.70065415,0.0
+O=C(O)c1cccnc1C(=O)O,CrossDocked,0.6682,0.59556127,0.0
+N[C@@H](C[C@]1(C(=O)O)C[C@H]2OCC[C@@H](O)[C@H]2O1)C(=O)O,CrossDocked,0.4884,0.571934,0.0
+O=C1C=CC[C@@H]([C@H]2C[C@H]3OC(=O)[C@@H](C2)O3)N1,Our PMDM data,0.6407,0.6717778,0.0
+O=P(O)(O)Oc1ccc2cc(OP(=O)(O)O)ccc2c1,CrossDocked,0.6264,0.71253556,0.0
+O=C(O)CC(=O)C=C[C@@]12CC=C[C@@H](CC1)C2,Our PMDM data,0.4492,0.64194816,0.0
+O=C(O)CCCCc1ccccc1,CrossDocked,0.7031,0.69393265,0.0
+O=c1oc2ccccc2cc1O,CrossDocked,0.5969,0.64972526,0.0
+Fc1ccccc1NC1=NCN=C2NN=CC21,CrossDocked,0.7628,0.6523474,0.0
+CN1C(=O)[C@@H]2CN(c3ncccc3C#N)C[C@]2(c2cc(-c3cccc(C#N)c3)cs2)N=C1N,CrossDocked,0.6505,0.67840916,0.0
+CN1N=C(N)c2cn([C@@H]3O[C@H](COP(=O)(O)O)[C@@H](O)[C@H]3O)c3ncnc1c23,CrossDocked,0.3652,0.6599775,0.0
+CC1=C(C(=O)c2ccccc2)[C@@H](c2cccc(O)c2)NC(=S)N1C,CrossDocked,0.6634,0.67434275,0.0
+O=C1C=CC=C[C@@H]1[C@H]1C[C@H]2CC[C@@H](C1)[C@@H]2O,Our PMDM data,0.7315,0.64299154,0.0
+NC(=O)CC1CCC[C@@H]2[C@@H](CC1)CC[C@H]2Cl,Our PMDM data,0.7446,0.4867669,0.0
+CN1CN([C@@H]2O[C@H](CO[P@@](=O)(O)OP(=O)(O)O)[C@@H](O)[C@H]2O)c2[nH]c(N)nc(=O)c21,CrossDocked,0.2131,0.22589475,0.0
+Nc1ncnc2c1ncn2[C@@H]1O[C@H](CO[P@](=O)(O)OC(=O)[C@@H](N)Cc2cnc[nH]2)[C@@H](O)[C@H]1O,CrossDocked,0.189,0.17181453,0.0
+OCc1ccc(Cl)cc1C1=CCC=CC=C1,Our PMDM data,0.8239,0.68142784,0.0
+CC(C)COc1cnccc1-c1cnn(-c2ccc(N3CCN(C)CC3)cc2)c1,CrossDocked,0.6409,0.44252768,0.0
+C[C@@H]1CCC=C(CCCc2ccccc2)C1,Our PMDM data,0.6341,0.6858311,0.0
+CN(C)CCOc1ccc(C2=C(c3ccccc3)C3C(=N2)N=CN=C3NCC2SCCS2)cc1,CrossDocked,0.5946,0.56497115,0.0
+C1=CC=C(C=CCc2ccccc2)CC=C1,Our PMDM data,0.697,0.7154322,0.0
+Nc1nc(=O)c2ncn([C@H]3CC[C@@H](CO[P@](=O)(O)O[P@](=O)(O)OP(=O)(O)O)O3)c2[nH]1,CrossDocked,0.2595,0.29186887,0.0
+N[C@H]1C[C@H]2CC3=CCCC(O)(O)C3=NC2=N1,Our PMDM data,0.5001,0.5798245,0.0
+COc1cccc(CO[C@H]2[C@@H](O)[C@@H](CO)O[C@@H](O[C@H]3[C@H](O)[C@@H](NC(C)=O)[C@H](NC(C)=O)O[C@@H]3CO)[C@@H]2O)c1,CrossDocked,0.1587,0.56111866,0.0
+Oc1ccc(CCC2=CN[C@@H](O)CC2)cc1,Our PMDM data,0.7276,0.6163767,0.0
+N[C@]12C[C@H](CC[C@H]3CNC(=O)N3)N[C@H](C1)C2,Our PMDM data,0.5298,0.4210047,0.0
+CC1=C(/C=C/C(C)=C/C=C/C(C)=C/CO)C(C)(C)CCC1,CrossDocked,0.6606,0.58047074,0.0
+C[C@H](O)c1cccc(NC(=O)c2nn(Cc3ccc(F)cc3)c3c2CN(C(=O)C2C=CC=N2)C[C@H]3C)c1,CrossDocked,0.5363,0.6389497,0.0
+C/C=C(\OP(=O)(O)O)C(=O)O,CrossDocked,0.3241,0.4691137,0.0
+OC1(O)C=CC(N[C@@H]2C[C@H]3C=CC[C@@H]2C3)=N1,Our PMDM data,0.4461,0.61429745,0.0
+O=C(O)[C@@H]1C[C@]2(C(=O)O)C=C[C@@H](O)[C@@H](C2)O1,CrossDocked,0.5564,0.6023076,0.0
+C[C@H](OP(=O)(O)O)C(=O)O,CrossDocked,0.4961,0.3549814,0.0
+COc1cc(-c2cnc(N)c(-c3ccc(C(N)=O)cc3)c2)ccc1O,CrossDocked,0.6786,0.67258865,0.0
+O=C(CCCO)CCC(=O)O[P@TB7](O)(O)(O)O,Our PMDM data,0.356,0.36659247,0.0
+Nc1ccn([C@@H]2O[C@H](CNC(=O)c3ccncc3)[C@@H](O)[C@H]2O)c(=O)n1,CrossDocked,0.5089,0.5916973,0.0
+N#C[C@@H](C[C@H](O)[C@H](O)CC(=O)O)NC(=O)O,Our PMDM data,0.3827,0.44072577,0.0
+Oc1cc(O)cc([C@@]23CC=C[C@@H](CC2)C3)c1,Our PMDM data,0.7081,0.63774425,0.0
+NCCCO[P@](=O)(NC(=O)[C@@H](N)CC(=O)O)OC[C@H]1O[C@@H](n2cnc3c(N)ncnc32)[C@H](O)[C@@H]1O,CrossDocked,0.1123,0.20713514,0.0
+CC(C)(C)c1cc(NC(=O)Nc2ccc(-c3cccc4c(N)nccc34)cc2)no1,CrossDocked,0.4253,0.4405675,0.0
+C[C@@H]1O[C@@H]1P(=O)(O)O,CrossDocked,0.392,0.35544798,0.0
+O=C(O)Cc1cn(Cc2cccc(Cl)c2)c2ccccc12,CrossDocked,0.7918,0.7226959,0.0
+OCc1ccc2cc(CC(O)(O)O)oc2c1,Our PMDM data,0.5546,0.66066355,0.0
+CC(C)C[C@H](N)C(=O)NS(O)(O)OC[C@H]1O[C@@H](n2cnc3c(N)ncnc32)[C@H](O)[C@@H]1O,CrossDocked,0.2542,0.255513,0.0
+CCOc1ccc(C(F)(F)F)cc1CSc1ccsc1C(=O)NS(=O)(=O)c1ccccc1,CrossDocked,0.4084,0.58426964,0.0
+C1=CCC=C2CC3=C(CC=CC=C3)CC2=C1,Our PMDM data,0.553,0.70767987,0.0
+O=C1NC(=O)[C@H]2C=CC=C(P(=O)(O)O)N=C12,Our PMDM data,0.4145,0.6225993,0.0
+O=C(O)[C@@H](O)c1cc(O)c2c(c1)CCCC2,Our PMDM data,0.7062,0.69825697,0.0
+NC1=NC=CC(=CCNC2C=CC=C2)C=N1,Our PMDM data,0.7331,0.4865835,0.0
+CC(=O)N[C@@H](Cc1ccccc1Cl)C(=O)N1CCC[C@]12C=C[C@@H]1CC[C@@H](C(=O)N3CC[C@@H]4C=C[C@H]5C=C[C@@H](C(=O)O)N5C(=O)[C@H]43)N1C2=O,CrossDocked,0.4364,0.3838398,0.0
+CC(=O)NC1=N[C@@H](NC2=NC=C(N)C2)C=C1,Our PMDM data,0.5605,0.5714673,0.0
+O=P(O)(O)[C@@H]1[C@H](O)[C@@H](O)[C@H](O)[C@H](O)C1(O)O,Our PMDM data,0.1707,0.2249068,0.0
+C1=CCC=C2C(=C1)CCC[C@@H]1CCCC[C@@H]21,Our PMDM data,0.5436,0.6266623,0.0
+CC(C)[C@@H](NC(=O)[C@H](CS)NC(=O)CCC[C@H](N)C(=O)O)C(=O)O,CrossDocked,0.2623,0.48486087,0.0
+OC1=Cc2c3c([nH]c2=CC=C1)=CC=CC=C3,Our PMDM data,0.669,0.67990905,0.0
+Cc1ccc2c(c1)=C1CC(O)(O)CCC1C=2,Our PMDM data,0.6171,0.6461926,0.0
+O=C1C[C@@H](NC2=NCCC=CN2)NC(=O)N1,Our PMDM data,0.4581,0.5531563,0.0
+OC1=CC=C2C[C@H]3C[C@H]4CC[C@@]3(C4)C[C@H]2C1,Our PMDM data,0.6492,0.6345529,0.0
+O=c1ccc2cccc3ccn1c23,CrossDocked,0.5032,0.62373406,0.0
+Oc1cncnc1CCNC1=NC=CCC1,Our PMDM data,0.7943,0.69455504,0.0
+O[C@]12CC[C@@H]3[C@@]4(O)CCC[C@@]4(O1)[C@]3(O)CC2,Our PMDM data,0.5552,0.6003796,0.0
+NC(=O)NCCc1cccc(NC(=O)O)c1,Our PMDM data,0.6112,0.58649284,0.0
+O=c1[nH]cnc2ccccc12,CrossDocked,0.6004,0.5802554,0.0
+C[C@@H](CCCCCC=CCC(=O)O)C(=O)O,Our PMDM data,0.4697,0.40122414,0.0
+CC(C)C[C@H](Oc1cccc(C(=O)O)c1O)C(=O)O,CrossDocked,0.7282,0.54779875,0.0
+COCCN(C[C@@H]1CCCN(C2Cc3ccccc3C2)C1)C(=O)c1cc([N+](=O)[O-])c2cccnc2c1O,CrossDocked,0.3669,0.42665207,0.0
+OC1=C(O)CC=CC=C1,CrossDocked,0.5168,0.5996384,0.0
+O=C(O)OC(=O)N1C[C@@H]2C[C@H]3CC[C@@]2(C3)C1,Our PMDM data,0.5049,0.48470685,0.0
+CCOC(=O)CC[C@H](C[C@@H]1CCNC1=O)NC(=O)[C@H](CC=C(C)C)CC(=O)[C@@H](NC(=O)[C@H](CO)NC(=O)OC(C)(C)C)C(C)C,CrossDocked,0.1108,0.47778898,0.0
+CC(C)CCCCCCc1cccc(O)c1,Our PMDM data,0.6687,0.46856958,0.0
+CCC(=O)C1=C(O)C=CC(P(=O)(O)O)C=C1,Our PMDM data,0.6529,0.672749,0.0
+O=C(O)Cc1cccc(CCC(O)(O)O)c1,Our PMDM data,0.5245,0.54742366,0.0
+O=C(CC[C@@H]1CC[C@@H](Cl)C1)c1ccccc1,Our PMDM data,0.5693,0.683088,0.0
+OC[C@H]1ONC[C@@H](O)[C@@H]1O,CrossDocked,0.3341,0.20232226,0.0
+N=C1N=CC=C[C@@]1(N)[C@H]1C[C@@H]2NCC[C@H]1N2,Our PMDM data,0.4838,0.6391778,0.0
+C[C@]12C=CCC[C@H]1C(c1ccccc1)=CC2,Our PMDM data,0.6008,0.7079069,0.0
+C/C=C1/CN2[C@H]3C[C@@H]1[C@H](CO)[C@@H]2CC1=c2ccccc2=NC13,CrossDocked,0.7803,0.6342454,0.0
+CN(CC1=C(C(=O)O)C=CCO1)P(=O)(O)O,Our PMDM data,0.5986,0.5703282,0.0
+O=C(O)[C@@H]1Cc2cccc(O)c2CC1(O)O,Our PMDM data,0.4981,0.6055363,0.0
+O=C1C(O)C[C@H](O)C[C@H]1c1ccc(O)cc1,Our PMDM data,0.6485,0.645247,0.0
+Cc1ncc(Cc2csc(CO)c2C)c(N)n1,CrossDocked,0.87,0.53095573,0.0
+C=CCN(C)Cc1ccc(-c2ccc(C(=O)c3ccc(Br)cc3)cc2)cc1,CrossDocked,0.3471,0.45111758,0.0
+C[C@]1(c2cccc(O)c2O)CCC[C@@H](O)C1,Our PMDM data,0.6388,0.62536293,0.0
+O=C(Nc1cccc(C(=O)O)c1)Nc1cccc(-c2ccccc2)c1,CrossDocked,0.648,0.227163,0.0
+C[C@@H]1CC[C@@H]2[C@@H]([C@H]1O)[C@H]1C[C@@H]3C[C@H](O)[C@H]1[C@@H]32,Our PMDM data,0.6541,0.6593708,0.0
+CC(C)c1c(S(=O)(=O)N2CCOCC2)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CC[C@@H](O)C[C@@H](O)CC(=O)O,CrossDocked,0.2908,0.45431527,0.0
+O=C1C[C@@H](C2C[C@@H](C(=O)O)[C@H](O)CC2=O)N1,Our PMDM data,0.5202,0.44395652,0.0
+CC1=C2C[C@H](O)C[C@H](O)C2=C(O)C(O)C=C1,Our PMDM data,0.4845,0.65561366,0.0
+CC1C=CC[C@H]2[C@H]3CCC=C[C@@]3(O)[C@@H]2C1=O,Our PMDM data,0.6321,0.600413,0.0
+C[C@H]1CCC[C@@]2(CC[C@@H](C(=O)O)C2)CC1=O,Our PMDM data,0.7445,0.60589254,0.0
+O=C(CCC1CCCC1)Cc1ccccc1,Our PMDM data,0.7319,0.7017143,0.0
+OC[C@H]1O[C@H](O[C@@H]2CNc3ccc(Br)c(Cl)c32)[C@@H](O)[C@@H](O)[C@@H]1O,CrossDocked,0.4899,0.5724797,0.0
+Oc1ccccc1CNC1=CC=CCC=C1,Our PMDM data,0.8088,0.72345877,0.0
+O=C(O)CC[C@H]1N[C@@H]2C[C@H](O)C=C[C@H]2[C@@H]1O,Our PMDM data,0.4875,0.6351547,0.0
+Cc1ncc(COP(=O)(O)O)c(C/N=C/C(=O)O)c1O,CrossDocked,0.4343,0.50714236,0.0
+Nc1nc(CC[C@H](N)C(=O)O)c[nH]1,CrossDocked,0.4949,0.41432914,0.0
+Cc1ccccc1C1=CCC(O)=C(O)C=C1,Our PMDM data,0.7484,0.65862405,0.0
+COc1ccc2c(c1)c(CC(=O)O)c(C)n2C(=O)c1ccc(Cl)cc1,CrossDocked,0.7678,0.6723989,0.0
+Cc1ccc(Oc2ccnc(Nc3ccc(S(N)(=O)=O)cc3)c2)c(C)n1,CrossDocked,0.7136,0.44675726,0.0
+N#CC1=CNC2=NC(N)=NC(=O)C12,CrossDocked,0.4855,0.5642945,0.0
+CNC1=NC=C(NC2=NCC=CC2)C[C@@H]1C,Our PMDM data,0.6541,0.62442476,0.0
+C[C@@]12CC(=O)C(=O)C[C@@H]1C=C[C@H]1CC[C@@H]2C1,Our PMDM data,0.4623,0.59713227,0.0
+CC(=O)N[C@H]1[C@H]([C@H](O)[C@H](O)CO)OC(C(=O)O)C[C@@H]1O,CrossDocked,0.3094,0.39813066,0.0
+CC[C@@H](O)CNCNC(=O)NC(=O)C(=O)O,Our PMDM data,0.2167,0.22355834,0.0
+COc1ccc(C(=O)n2c(C)c(Cc3ccccc3O[C@@H](C)C(=O)O)c3cc(OC(F)(F)F)ccc32)cc1,CrossDocked,0.3031,0.65536994,0.0
+OC1=CC=c2cc(C(O)(O)O)ccc2=CC1,Our PMDM data,0.4661,0.61933476,0.0
+C1C[C@H]2C[C@@H]1C[C@@H](C[C@H]1C[C@@H]3CC[C@H]1C3)C2,Our PMDM data,0.6332,0.62593544,0.0
+O=C(O)C1CCC(C2=CCC=CC=C2)CC1,Our PMDM data,0.7716,0.69276774,0.0
+CCCCCC[C@@H]1C[C@H]2C[C@H](O)C[C@@H](C1)C2,Our PMDM data,0.6957,0.63433594,0.0
+CC(C)=CCN1Cc2c(Cl)ccc3[nH]c(=S)n(c23)C[C@@H]1C,CrossDocked,0.6491,0.6416778,0.0
+N[C@@H]1CCCN1CCCC1=NC(=O)N=CC1,Our PMDM data,0.7761,0.55864596,0.0
+COC(=O)[C@@H]1C[C@H](C(=O)O)N[C@H]1[C@H](CC(C)C)NC(C)=O,CrossDocked,0.6028,0.6368927,0.0
+CC(C)N(CCCNC(=O)Nc1ccc(C(C)(C)C)cc1)C[C@H]1O[C@@H](n2cc(Br)c3c(N)ncnc32)[C@H](O)[C@@H]1O,CrossDocked,0.2284,0.21409728,0.0
+C1=CC=C(CCCc2ccccc2)CC=C1,Our PMDM data,0.6883,0.7166924,0.0
+CN(C(=O)c1c(F)cccc1Cl)c1ccc(-c2cc(C(N)=O)ccc2Cl)cc1OCC(F)(F)F,CrossDocked,0.4027,0.50622946,0.0
+C[C@H](CCC(N)=O)[C@H]1CC[C@H]2[C@@H]3C(=O)C[C@@H]4C[C@H](O)CC[C@]4(C)[C@H]3CC[C@]12C,CrossDocked,0.7599,0.3700653,0.0
+CC1(C)[C@H](/C=C/C=C2C[C@@H](O)C[C@H](O)C2)CC[C@]1(C)/C=C/C#CC(O)(C(F)(F)F)C(F)(F)F,CrossDocked,0.3829,0.30135298,0.0
+CCO[C@@H]1C[C@@H]2CN(C(=O)[C@@H](NC(=O)[C@H](C)NC)C3CCC(F)(F)CC3)[C@H](C(=O)N[C@@H]3CCOc4ccccc43)CN2C1,CrossDocked,0.396,0.6257596,0.0
+O=C(O)[C@@H](CC1=CC=CCC=C1)C(=O)CO,Our PMDM data,0.6825,0.6245298,0.0
+O=C(O)C1=CC=C2C=CN=C2C1,CrossDocked,0.6296,0.6876151,0.0
+O=C(O)Nc1cc(O)c2c(c1)OC(=O)OC2,Our PMDM data,0.4938,0.5755592,0.0
+C[C@]12CC(C(N)=O)CC[C@@]13[C@@H]1C[C@H]3C[C@H]2C1,Our PMDM data,0.7223,0.61276835,0.0
+NC(=O)[C@H](CCCN=C(N)N)NC(=O)c1ccccc1,CrossDocked,0.298,0.57149655,0.0
+CCOc1ccc(S(=O)(=O)Nc2cc(CC(C)=O)c(NS(=O)(=O)c3ccc(OCC)cc3)c3ccccc23)cc1,CrossDocked,0.2298,0.4140259,0.0
+CCCCCCCCCCCC/C=C/[C@@H](O)[C@H](CO[C@@H]1O[C@H](CO)[C@H](O)[C@H](OS(=O)(=O)O)[C@H]1O)NC(=O)CCCCCCCCCCC,CrossDocked,0.0324,0.3118964,0.0
+CCCCc1nc2c(N)nc3ccccc3c2n1Cc1ccc(CN)cc1,CrossDocked,0.5446,0.5739317,0.0
+NCC1=C2C(=O)N=C(N)N=C2N=C1,CrossDocked,0.5128,0.608258,0.0
+C[C@H]1C[C@@H]2CC[C@H]1[C@]21[C@@H]2CCC[C@@H](C2)[C@H]1O,Our PMDM data,0.6643,0.54717845,0.0
+O=C1C[C@](O)(c2cc(O)ccc2O)C(=O)N1,Our PMDM data,0.373,0.64030874,0.0
+O[C@H]1C[C@H]2C[C@]1(O)[C@@H]1CCC(O)(O)C[C@H]2C1,Our PMDM data,0.4396,0.5031305,0.0
+O=C(C1CCN(c2ccncc2)CC1)N1CCN(S(=O)(=O)c2ccc3cc(Cl)ccc3c2)CC1,CrossDocked,0.5488,0.35889027,0.0
+Cc1cccc2c1C=CC21CCC(=O)CC1,Our PMDM data,0.6438,0.7050118,0.0
+COc1cccc(-c2nc3c(C(N)=O)cccc3[nH]2)c1,CrossDocked,0.7638,0.6848833,0.0
+N[C@H]1N=C2NC3=C(C=CC=CC3)[C@@H]2C[C@@H]1O,Our PMDM data,0.5506,0.7072879,0.0
+C1=C2CCCC2=CC(Cc2ccccc2)O1,Our PMDM data,0.7271,0.7160139,0.0
+CCOc1cc([C@@H](Nc2ccc3c(N)nccc3c2)C(=O)NCc2ccccc2S(=O)(=O)C(C)C)ccc1OC(C)C,CrossDocked,0.1927,0.59855795,0.0
+OS(O)(O)CCCN1C=CC=CC1,CrossDocked,0.6564,0.553887,0.0
+COc1cc2ncnc(Nc3ccc(F)c(Cl)c3)c2cc1N,CrossDocked,0.7193,0.61526644,0.0
+CC(NCNCC(N)=O)c1cncc(=O)[nH]1,Our PMDM data,0.3457,0.46767178,0.0
+Cc1ccc(CC[C@H]2[C@H]3CC[C@@H]2CC3)cc1,Our PMDM data,0.7008,0.6286156,0.0
+N[C@H](CCC(=O)N[C@@H](CSC[C@H](O)CCc1ccccc1)C(=O)/N=C\C(=O)O)C(=O)O,CrossDocked,0.2436,0.33117032,0.0
+NC(=O)NC(=O)C1=NCc2cccnc2N1,Our PMDM data,0.5965,0.6909516,0.0
+C[C@](O)(C1=CC=CC=CC1)[C@@H]1CC[C@@H](O)C1,Our PMDM data,0.7496,0.6602207,0.0
+O=C1N(Cc2ccccc2)[C@H](COc2ccccc2)[C@H](O)[C@@H](O)[C@@H](COc2ccccc2)N1Cc1ccccc1,CrossDocked,0.3049,0.65657115,0.0
+C[C@H](C1C=c2ccccc2=C1)C1CCCC1,Our PMDM data,0.7069,0.68830353,0.0
+CC(=O)Nc1c(O)cc(C(=O)O)cc1[N+](=O)[O-],CrossDocked,0.4094,0.6762346,0.0
+C[C@H]1C(C2CCCOC2)=NC(N)=C1C(N)=O,Our PMDM data,0.6982,0.5408139,0.0
+CC(=O)C[C@H](CC(=O)O)Cc1ccccc1,Our PMDM data,0.7999,0.6670976,0.0
+CC1=CCCC(c2ccccc2C)C(=O)C1,Our PMDM data,0.6501,0.7189529,0.0
+O=C(O)NC(=O)OC(=O)N1CN=CNC1=O,Our PMDM data,0.4803,0.5170812,0.0
+Cc1[nH]c(C(=O)NC2CCN(c3ncccc3[N+](=O)[O-])CC2)cc1Br,CrossDocked,0.5982,0.6526436,0.0
+N[C@H](CCC[C@H](N)C(=O)O)C(=O)O,CrossDocked,0.4243,0.4313077,0.0
+Nc1nc(F)nc2c1ncn2[C@@H]1O[C@H](CO)[C@@H](O)[C@H]1O,CrossDocked,0.4718,0.60815424,0.0
+NC(O)(O)C1CN[C@@H](c2ccccc2)C=N1,Our PMDM data,0.5003,0.588984,0.0
+COC(=O)Nc1cccc2ccc(C(=N)N)cc12,CrossDocked,0.5582,0.65693927,0.0
+COCCN1CCC(C(=O)N=O)(S(=O)(=O)c2ccc(Oc3ccc(OC(F)(F)F)cc3)cc2)CC1,CrossDocked,0.4613,0.30957142,0.0
+Nc1nccc2ccccc12,CrossDocked,0.6121,0.61908644,0.0
+Cc1cccc(C2Cc3ccccc3C2)c1,Our PMDM data,0.6669,0.69800276,0.0
+CCCC[C@@H]1C(=O)Cc2ccccc2[C@H]1C,Our PMDM data,0.7522,0.68072784,0.0
+O=C(O)C[C@]1(O)C[C@H]2C[C@H]3C=CC[C@@]2(C3)N1,Our PMDM data,0.6074,0.52089465,0.0
+c1cc2c3c(c1)[C@@H]1CCCC[C@H]1C[C@H]3CC2,Our PMDM data,0.5979,0.64255,0.0
+CN(C)CCOc1ccc(/C(=C(/CCCO)c2ccccc2)c2ccc(O)cc2)cc1,CrossDocked,0.4527,0.5540971,0.0
+C=C1C(=O)C[C@H]2C[C@@H]1Cc1cc(O)ccc12,Our PMDM data,0.6738,0.6260909,0.0
+O=C(O)[C@@H]1[C@@H](C2=CC=C[C@H]2O)[C@H](O)C[C@H]1O,Our PMDM data,0.4982,0.61424303,0.0
+N=C(N)c1ccc([C@H]2[C@H]3C(=O)N(Cc4ccc(F)cc4)[C@H](C(F)F)[C@H]3[C@@H]3CCCN32)cc1,CrossDocked,0.5497,0.61122674,0.0
+C[C@@]1(O)C=C[C@@H]([C@@H]2OC[C@@H](O)[C@@H]2O)C=CC1,Our PMDM data,0.55,0.45366937,0.0
+N[C@@H]1[C@@H](O)[C@H](O)[C@@H](CO)O[C@H]1c1ncc(-c2ccc3ccccc3c2)[nH]1,CrossDocked,0.4713,0.61569345,0.0
+COC(=O)C1CCN(C(=O)c2ccc(NCc3cnc4nc(N)nc(N)c4n3)cc2)CC1,CrossDocked,0.4956,0.26425448,0.0
+Cc1cc2nc(-c3nccs3)n(-c3ccc4c(c3)NC(N)=NC4N)c2cc1C,CrossDocked,0.4866,0.39621145,0.0
+C1=CC2=CC([C@]34CC[C@H](CC3)C4)=C[C@H]2C=C1,Our PMDM data,0.6089,0.63066626,0.0
+Oc1ccc(C2(c3ccc(O)cc3)CCCCC2)cc1,CrossDocked,0.8498,0.63128287,0.0
+CCCCCCCS[C@@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O,CrossDocked,0.4872,0.5659773,0.0
+N=C(Nc1ccccc1)C(=N)[C@H](O)C(=O)O,Our PMDM data,0.3765,0.66523916,0.0
+Cn1c(=O)c2c(ncn2C)n(C)c1=O,CrossDocked,0.5385,0.4396556,0.0
+Ic1cn[nH]c1,CrossDocked,0.6131,0.4393223,0.0
+O=C(Nc1ccc(NC(=O)c2ccccn2)cc1)c1ccc(O)c([N+](=O)[O-])c1,CrossDocked,0.4609,0.6497635,0.0
+CCc1cc2c(cc1OS(N)(O)O)CC[C@@H]1[C@@H]2CC[C@]2(C)C(=O)CC[C@@H]12,CrossDocked,0.714,0.45628226,0.0
+NS(=O)(=O)c1ccc(NC(=O)COC(=O)c2c3c(nc4ccccc24)CCCCC3)cc1,CrossDocked,0.4514,0.57062185,0.0
+O=C1[C@@H](C(O)(O)O)NCN1c1cccnc1,Our PMDM data,0.4327,0.653506,0.0
+O=C(O)CCCCCOc1ccccc1CN(C(=O)c1ccc(-c2ccco2)cc1)C1CC1,CrossDocked,0.3563,0.24024534,0.0
+CCC1=CC=CCC=C1Cc1ccccc1,Our PMDM data,0.691,0.6491011,0.0
+O=C(O)NCN1CC[C@@H](O)N(C(=O)O)C1=O,Our PMDM data,0.5002,0.6088909,0.0
+Cc1cccc(-c2ccc(CCO)cc2)c1,Our PMDM data,0.828,0.61219466,0.0
+CC[C@H](CC=Cc1ccccc1O)C(=O)O,Our PMDM data,0.8017,0.71047825,0.0
+CC(C)CC1=NC(C#N)C(=N)O1,CrossDocked,0.6701,0.69066775,0.0
+NC(=O)CO[C@@H]1[C@H](O)[C@H](O)[C@H](O)[C@H]1C(=O)O,Our PMDM data,0.3413,0.47160044,0.0
+CCC(C)(C)OC[C@H]1O[C@H](O[C@@H]2C3=C([C@H](C)COC(C)=O)C[C@H](O)[C@]3(C)/C=C3/[C@@H](COC)CC[C@H]3[C@@H](C)[C@H]2O)[C@H](O)[C@@H](OC(C)=O)[C@@H]1O,CrossDocked,0.1757,0.5353153,0.0
+COCCn1c(/C=C(\C#N)C(=O)NC(C)C)c(-c2ccc(Cl)cc2)c2c(N)ncnc21,CrossDocked,0.4306,0.56882626,0.0
+NC(O)(O)[C@@H]1C=Cc2cccc(=O)nc2N1,Our PMDM data,0.4457,0.5037999,0.0
+O[C@@H]1[C@H](O)[C@H](c2ccccc2)[C@@H](O)C[C@H]1O,Our PMDM data,0.5239,0.56658703,0.0
+CC1=C(/C=C/C(C)=C/C=C/[C@H](C)CC(=O)O)C(C)(C)CCC1,CrossDocked,0.6406,0.6226458,0.0
+NC(=O)NC=NC(=O)NC1=NC[C@H]2C[C@@H]1C2,Our PMDM data,0.4235,0.44331074,0.0
+CN(Cc1cc([C@H](CC(=O)O)c2ccc3c(c2)nnn3C)ccc1Cl)S(C)(=O)=O,CrossDocked,0.6099,0.6831347,0.0
+O[C@H]1[C@H](O)[C@@H](O)CN2CC[C@H](O)[C@H]12,CrossDocked,0.3389,0.36469963,0.0
+CC(C)(C)CC(C)(C)c1cc(Cn2ccnc2)c(O)c(Cn2ccnc2)c1,CrossDocked,0.6937,0.51455057,0.0
+Nc1ccn([C@@H]2O[C@H](CO)[C@@H](O)[C@H]2O)c(=O)n1,CrossDocked,0.4489,0.59066504,0.0
+O=C1[C@@H](O)C[C@H]2CC[C@@H]1[C@]1(CC=CCC1)C2,Our PMDM data,0.6367,0.6870424,0.0
+CC1=C[C@H]2C(=O)[C@H](C(C)(C)O)C[C@@H]2C=C1O,Our PMDM data,0.7129,0.49531773,0.0
+N[C@]1(N[C@@H]2CC[C@](O)(F)C2)CCC(O)=CN1,Our PMDM data,0.4374,0.46873656,0.0
+Nc1ccn([C@H]2C[C@H](O)[C@@H](CO[P@@](=O)(O)O[P@@](=O)(O)OP(=O)(O)O)O2)c(=O)n1,CrossDocked,0.2461,0.16493241,0.0
+NCCCC[C@H](NCc1ccc(-c2cccnc2)cc1)C(N)=O,CrossDocked,0.6156,0.61346465,0.0
+O=C(O)C1=C[C@@H](OP(=O)(O)O)[C@@H](O)[C@H](O[C@@](OP(=O)(O)O)(C(=O)O)C(F)F)C1,CrossDocked,0.1584,0.45560697,0.0
+O=C(c1ccc(O)cc1)c1cccc(O)c1,Our PMDM data,0.7541,0.6470252,0.0
+C1=NC(c2ccccc2)=NC1,CrossDocked,0.5705,0.6338776,0.0
+O=C(O)C[C@H]1CC[C@H](CC2=CCOC=C2)C1,Our PMDM data,0.7951,0.6018147,0.0
+O=P(O)(O)N[C@H]1C=C[C@@H]2CC(O)(O)O[C@H]2C1,Our PMDM data,0.2434,0.4774896,0.0
+C1=CCC2=C(C=C1)OC[C@@H]2c1ccccc1,Our PMDM data,0.6882,0.73133,0.0
+O=C(O)C[C@H](CCCCOC(=O)O)C(=O)O,Our PMDM data,0.4231,0.58343405,0.0
+N#CN1C(=O)C[C@@H]2C=CC=CN=C2NC1=O,Our PMDM data,0.5983,0.6818556,0.0
+COc1cc(OC[C@@H](O)CO)c(Cl)cc1NC(=O)CSc1ccc(C(=O)O)cn1,CrossDocked,0.4061,0.39308622,0.0
+CC1([C@H]2C[C@@H]3CCC[C@@H](C3)C2)CCCCC1,Our PMDM data,0.5714,0.6469443,0.0
+CCn1c(=O)n([C@H]2CCCN(c3nccc(-c4cc5ccccc5o4)n3)C2)c2ccccc21,CrossDocked,0.3997,0.6620884,0.0
+Cc1cc(=O)n(C)c2cc(N3C(=O)CC[C@H](NC(=O)OC(C)(C)C)[C@H]3c3ccccc3)ccc12,CrossDocked,0.6178,0.6246965,0.0
+c1ccc2c(c1)C[C@]13CCCC[C@H]1CC[C@H]23,Our PMDM data,0.6013,0.50887537,0.0
+O=C(O)c1cccc(O)c1,CrossDocked,0.6103,0.57287043,0.0
+CC(=O)N[C@@H]1[C@@H](N=C(N)N)C=C(C(=O)O)O[C@H]1C(=O)[C@H](O)CO,CrossDocked,0.2104,0.39806423,0.0
+C[C@@H]1C[C@@H]2Cc3ccccc3C[C@H]2NC1=O,Our PMDM data,0.7036,0.6899906,0.0
+O=c1[nH]cnc2c1N=N[C@H]2[C@@H]1O[C@H](CO)[C@@H](O)[C@H]1O,CrossDocked,0.5083,0.5943475,0.0
+Cn1c(=O)c(F)c(Nc2ccc(I)cc2F)c2c(=O)n(C[C@@H](O)CO)cnc21,CrossDocked,0.4492,0.62551737,0.0
+COc1cc(OC)c(S(=O)(=O)N2c3ccccc3C[C@H]2C)cc1NC(C)=O,CrossDocked,0.8486,0.6433464,0.0
+Oc1ccc(O)c2cc3ccccc3c-2c1,Our PMDM data,0.5969,0.71040356,0.0
+COc1cc2nccc(Oc3ccc4c(c3)OCCN4C(=O)Nc3ccc(Cl)cc3)c2cc1OC,CrossDocked,0.3615,0.37520424,0.0
+C[C@H](N[C@@H](/C=C/c1ccccc1)C(=O)O)C(=O)N1CC=C[C@H]1C(=O)O,CrossDocked,0.6368,0.6493942,0.0
+Oc1ccc(C(c2ccc(O)cc2)[C@H]2CCc3cc(Br)ccc32)cc1,CrossDocked,0.5954,0.4732521,0.0
+C[C@@H]1CC[C@](O)(C2=CC=CC=CC2)[C@@]1(C)O,Our PMDM data,0.7118,0.65212464,0.0
+OC[C@H]1OC[C@H](O)[C@@H](O)[C@@H]1O,CrossDocked,0.3427,0.40828034,0.0
+Clc1ccccc1Nc1ncc(-c2ccccc2)n2cncc12,CrossDocked,0.5897,0.70028967,0.0
+CCOc1ccc(OCC)c(NC(=O)c2cc(C)c(OCCN)c(C)c2)c1,CrossDocked,0.7014,0.5626482,0.0
+CC(=O)OC(=O)OON1CN(C(C)=O)C1=N,Our PMDM data,0.2974,0.5967076,0.0
+OC1=CC2=C(CC=C1)c1ccccc1CC2,Our PMDM data,0.6904,0.6819013,0.0
+O=C(O)[C@@H](O)[C@H]1C=CC(c2ccccc2)=C1,Our PMDM data,0.8081,0.65807366,0.0
+O=C1C=C(c2ccccc2)C2C(=NN=C2c2cnc(-c3cccnc3)s2)N1,CrossDocked,0.768,0.6918854,0.0
+N=C(NO)C1=CCC(c2cccc(N)n2)=N1,Our PMDM data,0.3319,0.63379,0.0
+O=C1OC[C@H]([C@]2(O)CC=CCC2)C=C[C@H]1O,Our PMDM data,0.5039,0.6741502,0.0
+O=C(/N=N/C(=O)c1ccc(CNS(=O)(=O)c2ccc(F)c(Cl)c2)cc1)c1ccccc1,CrossDocked,0.5516,0.17997167,0.0
+C[C@H]1[C@H]([C@@H]2CCCNC2=O)CC[C@@H]1C(=O)O,Our PMDM data,0.7432,0.51616955,0.0
+NC[C@H](O)[C@@H]1CC[C@@H](c2ccccc2N)C1,Our PMDM data,0.6754,0.6469643,0.0
+Oc1ccc(F)cc1Nc1nc(-c2ccncc2)cs1,CrossDocked,0.7195,0.69565976,0.0
+O=C(O)n1ccc2c(O)c(O)ccc2c1=O,Our PMDM data,0.5746,0.59224206,0.0
+N[C@@H](F)N1[C@@H]2C=NC(=O)[C@@H]2[C@H]2CCCC[C@@H]21,Our PMDM data,0.6671,0.56189954,0.0
+O=C1NC[C@@H]2C[C@@H]3CCN[C@@]34NCCN1[C@@H]24,Our PMDM data,0.5083,0.49977753,0.0
+NC(=O)c1ccnc(C2=CCC=NC=N2)n1,Our PMDM data,0.7741,0.65402406,0.0
+CNC(=O)[C@H](Cc1ccccc1)NC(=O)[C@H](CC(C)C)[C@H](CSc1cccs1)C(=O)NO,CrossDocked,0.2135,0.6304285,0.0
+Cc1c(COc2cc(OCc3cccc(CN)c3)c(C[C@H]3N[C@H](O)C[C@H]3C(=O)O)cc2Cl)cccc1-c1ccc2c(c1)OC=CO2,CrossDocked,0.1532,0.17634402,0.0
+O=C(O)c1ccc(-c2ccc(F)c(Cl)c2)o1,CrossDocked,0.8748,0.69433624,0.0
+O=C1N[C@H]2CC[C@H](C2)NC[C@H](O)CNCO1,Our PMDM data,0.4346,0.5544677,0.0
+O=C(O)C[C@@H](O)CCc1ccc2c(c1)=CC1C=CC=CC=21,CrossDocked,0.8513,0.6416581,0.0
+O=c1ccc2c3cccccc-3c(O)c2[nH]1,Our PMDM data,0.5993,0.69944066,0.0
+CC1=CC=CC2=C(C(=O)O)C1=CC=CC2O,Our PMDM data,0.7015,0.6423686,0.0
+CC(C)(C)NC(=O)C1C[C@@](O)(C(=O)O)C[C@@H](O)[C@@H]1O,CrossDocked,0.4328,0.43000507,0.0
+O=C(O)c1cc2c(O)c(O)c3[nH]c(C(=O)O)cc(C(=O)O)c3c2n1,CrossDocked,0.384,0.65581614,0.0
+COc1ccc([C@H](CCC(=O)N(C)O)P(=O)(O)O)cc1,CrossDocked,0.4179,0.6115314,0.0
+NCC1CCN(c2ncnc3[nH]cnc23)CC1,CrossDocked,0.7886,0.6639408,0.0
+Cc1cc(O)ccc1-c1ccc(O)c(O)c1,Our PMDM data,0.6422,0.68022263,0.0

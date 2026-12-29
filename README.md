@@ -44,7 +44,54 @@ Traditional drug discovery takes **10–15 years** and **$2.6 billion** with a *
 
 ---
 
-## Key Results
+## Phase 2: Cross-Dataset QED Benchmark (GNN, ViT and Diffusion-Head Models)
+
+A larger, balanced follow-up study. We predict QED from molecular structure with six models and test how well they transfer between **CrossDocked2020** and **PMDM-generated** molecules (1,231 unique molecules per source). Five experiments x six models x three seeds = 90 runs, all finished on a Colab T4.
+
+| Experiment | Train on | Test on |
+|---|---|---|
+| 1 | CrossDocked | CrossDocked |
+| 2 | PMDM | PMDM |
+| 3 | PMDM | CrossDocked |
+| 4 | CrossDocked | PMDM |
+| 5 | Combined | Combined |
+
+**Test R² (mean over 3 seeds):**
+
+| Exp | GNN | ViT | GNN+ViT | GNN+Diff | ViT+Diff | GNN+ViT+Diff |
+|---|---|---|---|---|---|---|
+| 1 CD to CD | 0.492 | 0.337 | **0.636** | 0.416 | -0.218 | 0.434 |
+| 2 PMDM to PMDM | **0.821** | 0.415 | 0.817 | 0.796 | 0.051 | 0.793 |
+| 3 PMDM to CD | 0.001 | **0.176** | 0.014 | 0.074 | -0.153 | 0.079 |
+| 4 CD to PMDM | 0.450 | 0.180 | **0.529** | 0.452 | -0.517 | 0.424 |
+| 5 Combined | 0.712 | 0.432 | **0.747** | 0.637 | 0.230 | 0.650 |
+| Mean over 5 | 0.495 | 0.308 | **0.549** | 0.475 | -0.121 | 0.476 |
+
+Main findings:
+- GNN+ViT has the best overall mean R² (0.549); the small GNN (79 thousand parameters) is a strong baseline.
+- Adding a conditional diffusion head did not improve QED prediction.
+- Models trained on CrossDocked transfer to PMDM molecules (R² 0.45 to 0.53). Models trained on PMDM do not transfer back (R² near 0), although they keep the ranking (Pearson about 0.55). All PMDM molecules have 16 heavy atoms, which probably limits transfer; this is a hypothesis, not proven.
+- Standard deviations over three seeds are in `experiments_v2/results/summary_mean_std.csv`. Three seeds are not enough to claim statistical significance.
+
+Everything for this phase is in [`experiments_v2/`](experiments_v2/):
+
+```
+experiments_v2/
+├── notebooks/   L01-L10 Colab notebooks (data, PMDM generation, 6 models, final table)
+├── src/         aushadhai_data.py (data + generation) and aushadhai_lib2.py (models + training)
+├── results/     summary_mean_std.csv, all_runs_clean.csv, master_results, per-model files,
+│                predictions, plots, dataset checks, AushadhAI_results.xlsx
+├── paper/       main.tex (IEEE conference format) + figures
+└── docs/        per-notebook summaries
+```
+
+To rerun, open the notebooks in order (L01 to L10) in Google Colab with a T4 GPU. They save checkpoints to Google Drive and resume if interrupted. Edit `BASE` in `src/aushadhai_lib2.py` to your Drive folder.
+
+**Author (Phase 2):** Medha Sri Garalapalli, Neil Gogte Institute of Technology, Hyderabad.
+
+---
+
+## Phase 1 Results (earlier prototype)
 
 ![Dataset Overview](results/01_dataset_overview.png)
 
@@ -324,7 +371,7 @@ pip install rdkit-pypi
 
 ---
 
-## Team — PS-G-981
+## Team — PS-G-981 (Phase 1 prototype)
 
 **Neil Gogte Institute of Technology, Hyderabad**
 
