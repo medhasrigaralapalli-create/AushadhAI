@@ -87,7 +87,7 @@ experiments_v2/
 
 To rerun, open the notebooks in order (L01 to L10) in Google Colab with a T4 GPU. They save checkpoints to Google Drive and resume if interrupted. Edit `BASE` in `src/aushadhai_lib2.py` to your Drive folder.
 
-**Author (Phase 2):** Medha Sri Garalapalli, Neil Gogte Institute of Technology, Hyderabad.
+**Authors (Phase 2):** Medha Sri Garalapalli and Shalini Boddana, Department of Computer Science and Engineering, Neil Gogte Institute of Technology, Hyderabad.
 
 ---
 
